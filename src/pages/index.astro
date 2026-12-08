@@ -25,6 +25,14 @@ const stats = [
   { to: 2, dec: 0, suf: '', ring: 0.91, label: 'books, free to read', tint: '#F0ABFC', back: 'rgba(112,26,117,.5)', backTitle: 'A saga and a collection', backText: 'A space saga in four voices and twenty-two short stories. Both open in the reading room below.' },
 ];
 
+const albums = [
+  { id: 'qjMbFjUBWqw', side: 'A1', title: 'Ghost Station', tag: 'dark synthwave · doomgaze', len: '44 min' },
+  { id: '6H6j7sI6XvY', side: 'A2', title: 'UNIT-300', tag: 'doom metal · dark ambient', len: '42 min' },
+  { id: 'QBHDAtPx0y0', side: 'B1', title: 'Yōkai VHS Reveries', tag: 'lofi hip-hop · chillhop', len: '74 min' },
+  { id: '1slBkw6Pac4', side: 'B2', title: 'Neon Ash & Elder Steel', tag: 'cyber-fantasy dark lofi', len: '56 min' },
+  { id: 'k913CBj0-lY', side: 'B3', title: 'The Shadow That Sows Chill', tag: 'audio story from Dark Shards', len: '5 min' },
+];
+
 const contactLinks = [
   ...socialLinks.filter((l) => l.label !== 'Newsletter'),
   { label: 'YouTube', href: 'https://www.youtube.com/@Lo-Fi-Lich', external: true },
@@ -321,30 +329,40 @@ const personJsonLd = {
 <!-- SOUND -->
 <section id="sound" style="position: relative; z-index: 1; transition: opacity .6s, filter .6s" data-class="story">
 <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 40px">
-<a href="https://www.youtube.com/@Lo-Fi-Lich" style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding: 48px; border-radius: 32px; border: 1px solid rgba(255,255,255,.08); background: rgba(12,12,18,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px)">
-<div style="position: relative; flex: 0 0 auto; width: 300px; height: 300px">
-<div class="vinyl" style="width: 300px; height: 300px; border-radius: 50%; background: repeating-radial-gradient(circle, #111018 0px, #111018 3px, #1C1A26 4px, #111018 5px); box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center">
-<div style="width: 112px; height: 112px; border-radius: 50%; background: #8B5CF6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #07070B">
-<span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 15px">LOFI LICH</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 9px">SIDE A · 33⅓</span>
-<span style="margin-top: 6px; width: 8px; height: 8px; border-radius: 50%; background: #07070B"></span>
+<div class="lich">
+<div class="lich-head">
+<div class="lich-id">
+<div class="vinyl lich-disc" aria-hidden="true"><span>LOFI<br />LICH</span></div>
+<div>
+<div class="lich-title">LOFI <span>LICH</span></div>
+<p class="lich-lede">Dark-fantasy lofi, cinematic ambient and concept albums. Music for night drives, late writing and long deploys. Press play right here.</p>
 </div>
 </div>
-<div aria-hidden="true" style="position: absolute; top: -14px; right: -18px; width: 8px; height: 170px; border-radius: 4px; background: #C9C5D6; transform: rotate(24deg); transform-origin: top; box-shadow: 0 10px 20px rgba(0,0,0,.5)"></div>
-</div>
-<div style="flex: 1 1 380px; min-width: 0">
-<div style="font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(44px, 5vw, 72px); line-height: .95">LOFI <span style="color: transparent; -webkit-text-stroke: 1px #EDEAF5">LICH</span></div>
-<p style="margin: 16px 0 0; max-width: 520px; font-size: 16px; line-height: 1.6; color: #C9C5D6">Dark synthwave, doomgaze and ambient on YouTube. Concept albums for night drives and long deploys.</p>
-<div style="margin-top: 24px; border-top: 1px solid rgba(255,255,255,.1)">
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3; width: 26px">A1</span><span style="flex: 1; font-size: 17px">Ghost Station</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3">synthwave / doomgaze</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3; width: 26px">A2</span><span style="flex: 1; font-size: 17px">UNIT-300</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3">doom / dark ambient</span></div>
-<div style="display: flex; gap: 18px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3; width: 26px">B1</span><span style="flex: 1; font-size: 17px">Road Songs for the End of Everything</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3">neo-classical</span></div>
-</div>
-<div aria-hidden="true" style="margin-top: 22px; display: flex; align-items: flex-end; gap: 4px; height: 36px">
-<span class="bar" style="width: 5px; height: 36px; background: #C4B5FD; animation-delay: 0s"></span><span class="bar" style="width: 5px; height: 36px; background: #A78BFA; animation-delay: .3s"></span><span class="bar" style="width: 5px; height: 36px; background: #5EEAD4; animation-delay: .1s"></span><span class="bar" style="width: 5px; height: 36px; background: #C4B5FD; animation-delay: .55s"></span><span class="bar" style="width: 5px; height: 36px; background: #8B5CF6; animation-delay: .2s"></span><span class="bar" style="width: 5px; height: 36px; background: #5EEAD4; animation-delay: .7s"></span><span class="bar" style="width: 5px; height: 36px; background: #A78BFA; animation-delay: .4s"></span><span class="bar" style="width: 5px; height: 36px; background: #C4B5FD; animation-delay: .15s"></span><span class="bar" style="width: 5px; height: 36px; background: #8B5CF6; animation-delay: .6s"></span><span class="bar" style="width: 5px; height: 36px; background: #5EEAD4; animation-delay: .35s"></span>
-</div>
-</div>
+<a class="lich-yt" href="https://www.youtube.com/@Lo-Fi-Lich" target="_blank" rel="me noopener">
+<svg aria-hidden="true" width="22" height="16" viewBox="0 0 22 16"><rect width="22" height="16" rx="4" fill="currentColor"></rect><path d="M9 4.5v7l6-3.5z" fill="#07070B"></path></svg>
+<span>Open the channel on YouTube</span><span aria-hidden="true">↗</span>
 </a>
+</div>
+<div class="lich-body">
+<div class="lich-player" data-player data-current={albums[0].id}>
+<button type="button" class="lich-poster" data-poster aria-label={`Play ${albums[0].title}`}>
+<img data-thumb src={`https://i.ytimg.com/vi/${albums[0].id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
+<span class="lich-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M9 6v16l13-8z" fill="currentColor"></path></svg></span>
+<span class="lich-now" data-nowtitle>{albums[0].title}</span>
+</button>
+</div>
+<ol class="lich-list">
+{albums.map((al, i) => (
+<li><button type="button" class={i === 0 ? 'lich-track on' : 'lich-track'} data-play={al.id} data-title={al.title}>
+<span class="side">{al.side}</span><span class="name">{al.title}</span><span class="meta">{al.tag} · {al.len}</span>
+</button></li>
+))}
+</ol>
+</div>
+<div aria-hidden="true" class="lich-eq">
+<span class="bar" style="background: #C4B5FD; animation-delay: 0s"></span><span class="bar" style="background: #A78BFA; animation-delay: .3s"></span><span class="bar" style="background: #5EEAD4; animation-delay: .1s"></span><span class="bar" style="background: #C4B5FD; animation-delay: .55s"></span><span class="bar" style="background: #8B5CF6; animation-delay: .2s"></span><span class="bar" style="background: #5EEAD4; animation-delay: .7s"></span><span class="bar" style="background: #A78BFA; animation-delay: .4s"></span><span class="bar" style="background: #C4B5FD; animation-delay: .15s"></span><span class="bar" style="background: #8B5CF6; animation-delay: .6s"></span><span class="bar" style="background: #5EEAD4; animation-delay: .35s"></span>
+</div>
+</div>
 </div>
 </section>
 
@@ -354,12 +372,12 @@ const personJsonLd = {
 <div aria-hidden="true" style="height: 18px; background: repeating-linear-gradient(90deg, transparent 0px, transparent 14px, #07070B 14px, #07070B 26px); margin: 6px 0"></div>
 <div class="strip" style="display: flex; width: max-content; gap: 10px; padding: 0 5px">
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Film photography</span></div>
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Knitting</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Crochet</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Drawing</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Fiction at 2 a.m.</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">26 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Synths and Suno</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Film photography</span></div>
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Knitting</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Crochet</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Drawing</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Fiction at 2 a.m.</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">26 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Synths and Suno</span></div>
@@ -425,6 +443,30 @@ const personJsonLd = {
 @media (max-width:1279px){#nameblock p{position:static!important;width:auto!important;max-width:640px;margin-top:28px!important}}
 @media (max-width:760px){header nav a:not(:last-child){display:none}.flip{height:190px!important}#nameblock p{position:static!important;width:auto!important;margin-top:20px!important}.orbit{transform:scale(.62);margin-top:-120px!important;margin-bottom:-110px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-iteration-count:1!important;transition:none!important}}
+.lich{padding:44px;border-radius:32px;border:1px solid rgba(255,255,255,.08);background:rgba(12,12,18,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lich-head{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.lich-id{display:flex;gap:26px;align-items:center;flex:1 1 520px;min-width:0}
+.lich-disc{flex:0 0 auto;width:118px;height:118px;border-radius:50%;background:repeating-radial-gradient(circle,#111018 0,#111018 3px,#1C1A26 4px,#111018 5px);box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}
+.lich-disc span{width:46px;height:46px;border-radius:50%;background:#8B5CF6;color:#07070B;font:800 9px/1 Syne,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+.lich-title{font:800 clamp(44px,5vw,72px)/.95 Syne,sans-serif}.lich-title span{color:transparent;-webkit-text-stroke:1px #EDEAF5}
+.lich-lede{margin:12px 0 0;max-width:560px;font-size:16px;line-height:1.6;color:#C9C5D6}
+.lich-yt{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;border-radius:14px;background:#EDEAF5;color:#07070B!important;font-weight:600;font-size:15px;transition:transform .3s,background .3s}
+.lich-yt:hover{background:#C4B5FD;transform:translateY(-2px)}.lich-yt svg{color:#E11D48}
+.lich-body{margin-top:34px;display:flex;flex-wrap:wrap;gap:28px}
+.lich-player{flex:1 1 520px;min-width:0;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.1);position:relative}
+.lich-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lich-poster{position:absolute;inset:0;padding:0;border:0;background:#000;cursor:pointer;color:#EDEAF5}
+.lich-poster img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .4s,transform .6s}
+.lich-poster:hover img{opacity:1;transform:scale(1.03)}
+.lich-play{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:rgba(196,181,253,.9);color:#07070B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(196,181,253,.18),0 20px 50px rgba(0,0,0,.5);transition:transform .3s}
+.lich-poster:hover .lich-play{transform:scale(1.08)}
+.lich-now{position:absolute;left:18px;bottom:16px;padding:8px 12px;border-radius:10px;background:rgba(7,7,11,.7);backdrop-filter:blur(8px);font:italic 20px 'Instrument Serif',serif}
+.lich-list{flex:1 1 340px;min-width:0;list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.1)}
+.lich-track{width:100%;display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-items:baseline;padding:14px 10px;border:0;border-bottom:1px solid rgba(255,255,255,.1);background:transparent;color:#EDEAF5;text-align:left;cursor:pointer;border-radius:10px;transition:background .3s}
+.lich-track:hover{background:rgba(255,255,255,.04)}.lich-track.on{background:rgba(196,181,253,.1)}
+.lich-track .side{grid-row:span 2;font:500 12px 'JetBrains Mono',monospace;color:#8F8AA3}.lich-track.on .side{color:#C4B5FD}
+.lich-track .name{font-size:17px}.lich-track .meta{font:400 12px 'JetBrains Mono',monospace;color:#8F8AA3}
+.lich-eq{margin-top:22px;display:flex;align-items:flex-end;gap:4px;height:36px}.lich-eq .bar{width:5px;height:36px}
 </style>
 
 <script src="../scripts/hub.ts"></script>

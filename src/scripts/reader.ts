@@ -28,8 +28,21 @@ const note = $('[data-note]');
 const text = $('[data-text]');
 const prevSlot = $('[data-prevslot]');
 const nextSlot = $('[data-nextslot]');
+const railWrap = $('[data-railwrap]');
+const bmBtn = $<HTMLButtonElement>('[data-bm]');
+const goBmBtn = $<HTMLButtonElement>('[data-gobm]');
+let currentBook: Book | null = null;
+let currentCh = 0;
 
-type Saved = { book?: string; ch?: number; size?: number; theme?: 'night' | 'paper'; places?: Record<string, number> };
+type Mark = { ch: number; p: number };
+type Saved = {
+  book?: string;
+  ch?: number;
+  size?: number;
+  theme?: 'night' | 'paper';
+  places?: Record<string, number>;
+  bookmarks?: Record<string, Mark>;
+};
 const KEY = 'tn-reader';
 let saved: Saved = {};
 try {
@@ -75,6 +88,10 @@ const shortLabel = (c: Chapter) => {
 };
 
 function showShelf() {
+  currentBook = null;
+  railWrap.hidden = true;
+  bmBtn.hidden = true;
+  goBmBtn.hidden = true;
   reading.hidden = true;
   loading.hidden = true;
   shelf.hidden = false;
@@ -86,9 +103,22 @@ function showShelf() {
     const place = saved.places?.[b.dataset.cta ?? ''] ?? 0;
     b.textContent = place > 0 ? 'Continue reading' : 'Start reading';
   });
+  root.querySelectorAll<HTMLButtonElement>('[data-shelfbm]').forEach((b) => {
+    const id = b.dataset.shelfbm ?? '';
+    const m = saved.bookmarks?.[id];
+    b.hidden = !m;
+    if (m) b.textContent = `Bookmark · ${chapterName(id, m.ch)}`;
+  });
 }
 
-async function openBook(id: string, ch: number, push = true) {
+/** Chapter title for a bookmark line, before the book JSON is loaded. */
+function chapterName(id: string, ch: number) {
+  const book = cache.get(id);
+  if (book?.chapters[ch]) return label(book.chapters[ch]);
+  return id === 'one-world' ? `chapter ${ch + 1}` : `story ${ch + 1}`;
+}
+
+async function openBook(id: string, ch: number, push = true, para?: number) {
   const meta = metas.find((m) => m.id === id);
   if (!meta) return showShelf();
   shelf.hidden = true;
@@ -106,13 +136,17 @@ async function openBook(id: string, ch: number, push = true) {
   loading.hidden = true;
   reading.hidden = false;
   shelfBtn.hidden = false;
+  railWrap.hidden = false;
+  bmBtn.hidden = false;
   bookTitle.textContent = meta.title;
+  currentBook = book;
+  currentCh = ci;
 
   rail.replaceChildren(
     ...book.chapters.map((chap, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = i === ci ? 'rr-chip on' : 'rr-chip';
+      b.className = (i === ci ? 'rr-chip on' : 'rr-chip') + (saved.bookmarks?.[id]?.ch === i ? ' hasbm' : '');
       b.textContent = shortLabel(chap);
       if (i === ci) b.setAttribute('aria-current', 'true');
       b.addEventListener('click', () => openBook(id, i));
@@ -177,7 +211,14 @@ async function openBook(id: string, ch: number, push = true) {
   save();
   const hash = `#${id}/${ci}`;
   if (push && location.hash !== hash) history.pushState(null, '', hash);
-  window.scrollTo({ top: 0 });
+  if (para !== undefined) {
+    const target = text.querySelectorAll('p')[para];
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    else window.scrollTo({ top: 0 });
+  } else {
+    window.scrollTo({ top: 0 });
+  }
+  paintBookmark();
   onScroll();
   (window as unknown as { posthog?: { capture: (e: string, p?: Record<string, unknown>) => void } }).posthog?.capture(
     'reader_open_chapter',
@@ -197,10 +238,68 @@ function route(push = false) {
 
 function onScroll() {
   if (reading.hidden) return;
+  paintBookmarkButton();
   const el = document.scrollingElement ?? document.documentElement;
   const max = el.scrollHeight - el.clientHeight;
   prog.style.width = `${max > 0 ? (el.scrollTop / max) * 100 : 0}%`;
 }
+
+/* ---------- bookmarks ---------- */
+function firstVisiblePara(): number {
+  const ps = Array.from(text.querySelectorAll('p'));
+  const top = (root.querySelector('.rr-bar') as HTMLElement).getBoundingClientRect().bottom + 8;
+  const i = ps.findIndex((p) => p.getBoundingClientRect().bottom > top);
+  return Math.max(0, i);
+}
+
+function paintBookmark() {
+  if (!currentBook) return;
+  const id = root.dataset.book ?? '';
+  const m = saved.bookmarks?.[id];
+  text.querySelectorAll('p.bmark').forEach((p) => p.classList.remove('bmark'));
+  if (m && m.ch === currentCh) text.querySelectorAll('p')[m.p]?.classList.add('bmark');
+  rail.querySelectorAll<HTMLButtonElement>('.rr-chip').forEach((c, i) => c.classList.toggle('hasbm', m?.ch === i));
+  paintBookmarkButton();
+}
+
+function paintBookmarkButton() {
+  if (!currentBook) return;
+  const id = root.dataset.book ?? '';
+  const m = saved.bookmarks?.[id];
+  const here = !!m && m.ch === currentCh && Math.abs(firstVisiblePara() - m.p) <= 2;
+  bmBtn.setAttribute('aria-pressed', here ? 'true' : 'false');
+  (bmBtn.querySelector('span') as HTMLElement).textContent = here ? 'Bookmarked' : 'Bookmark';
+  const showGo = !!m && !here;
+  goBmBtn.hidden = !showGo;
+  if (m && showGo) goBmBtn.textContent = `↪ ${m.ch === currentCh ? 'to bookmark' : label(currentBook.chapters[m.ch])}`;
+}
+
+bmBtn.addEventListener('click', () => {
+  const id = root.dataset.book ?? '';
+  if (!id) return;
+  const m = saved.bookmarks?.[id];
+  const p = firstVisiblePara();
+  const bookmarks = { ...(saved.bookmarks ?? {}) };
+  if (m && m.ch === currentCh && Math.abs(p - m.p) <= 2) delete bookmarks[id];
+  else bookmarks[id] = { ch: currentCh, p };
+  saved.bookmarks = bookmarks;
+  save();
+  paintBookmark();
+});
+
+goBmBtn.addEventListener('click', () => {
+  const id = root.dataset.book ?? '';
+  const m = saved.bookmarks?.[id];
+  if (m) openBook(id, m.ch, true, m.p);
+});
+
+root.querySelectorAll<HTMLButtonElement>('[data-shelfbm]').forEach((b) =>
+  b.addEventListener('click', () => {
+    const id = b.dataset.shelfbm ?? '';
+    const m = saved.bookmarks?.[id];
+    if (m) openBook(id, m.ch, true, m.p);
+  }),
+);
 
 root.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((b) =>
   b.addEventListener('click', () => {
@@ -231,7 +330,18 @@ themeBtn.addEventListener('click', () => {
   save();
   applySettings();
 });
-window.addEventListener('scroll', onScroll, { passive: true });
+let scrollRaf = 0;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0;
+      onScroll();
+    });
+  },
+  { passive: true },
+);
 window.addEventListener('popstate', () => route(false));
 
 applySettings();

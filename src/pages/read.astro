@@ -50,11 +50,14 @@ const books = [
           <span class="rr-book" data-booktitle></span>
         </div>
         <div class="rr-right">
+          <button type="button" class="rr-btn bm" data-gobm hidden></button>
+          <button type="button" class="rr-btn bm" data-bm hidden aria-pressed="false"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1.5 1.5h11v13L7 11l-5.5 3.5z" fill="var(--bmfill, none)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Bookmark</span></button>
           <button type="button" class="rr-btn sq" data-smaller aria-label="Smaller text" style="font-size: 14px">A</button>
           <button type="button" class="rr-btn sq" data-bigger aria-label="Larger text" style="font-size: 22px">A</button>
           <button type="button" class="rr-btn mono" data-theme>☾ night</button>
         </div>
       </div>
+      <nav class="rr-rail-wrap" aria-label="Chapters" data-railwrap hidden><div class="rr-rail" data-rail></div></nav>
       <div class="rr-prog" aria-hidden="true"><div data-prog></div></div>
     </header>
 
@@ -92,6 +95,7 @@ const books = [
                   <button type="button" class="rr-cta" data-open={b.id} data-cta={b.id}>Start reading</button>
                   <a class="rr-btn" href={b.pdf} download={b.file}>PDF ↓</a>
                 </div>
+                <button type="button" class="rr-bmline" data-shelfbm={b.id} hidden></button>
                 <div class="meta">{b.meta}</div>
               </div>
             </div>
@@ -101,7 +105,6 @@ const books = [
     </main>
 
     <div id="reading" hidden>
-      <nav class="rr-rail-wrap" aria-label="Chapters"><div class="rr-rail" data-rail></div></nav>
       <article class="rr-article">
         <header class="rr-ch">
           <div class="kicker" data-kicker></div>
@@ -123,8 +126,8 @@ const books = [
 </HubLayout>
 
 <style is:global>
-  .rr { --bg: #0C0A12; --ink: #E9E5F2; --muted: #A8A2B8; --line: rgba(255,255,255,.12); --bar: rgba(12,10,18,.78); --acc: #A78BFA; --on: #07070B; min-height: 100vh; background: var(--bg); color: var(--ink); transition: background .5s, color .5s; }
-  .rr.paper { --bg: #F5F0E6; --ink: #24201B; --muted: #6B6358; --line: rgba(36,32,27,.16); --bar: rgba(245,240,230,.88); --on: #FFFFFF; }
+  .rr { --bg: #0C0A12; --ink: #E9E5F2; --muted: #A8A2B8; --line: rgba(255,255,255,.12); --bar: rgba(12,10,18,.94); --acc: #A78BFA; --on: #07070B; min-height: 100vh; background: var(--bg); color: var(--ink); transition: background .5s, color .5s; }
+  .rr.paper { --bg: #F5F0E6; --ink: #24201B; --muted: #6B6358; --line: rgba(36,32,27,.16); --bar: rgba(245,240,230,.96); --on: #FFFFFF; }
   .rr.paper[data-book='one-world'] { --acc: #6D28D9; } .rr.paper[data-book='fragile-shards'] { --acc: #0F766E; }
   .rr.night[data-book='fragile-shards'] { --acc: #2DD4BF; }
   .rr-bar { position: sticky; top: 0; z-index: 10; background: var(--bar); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
@@ -158,8 +161,16 @@ const books = [
   .rr-info .meta { margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
   .rr-actions { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
   .rr-cta { min-height: 48px; padding: 0 22px; border-radius: 12px; border: 0; background: var(--acc); color: #07070B; font: 600 15px Inter, sans-serif; cursor: pointer; }
-  .rr-rail-wrap { border-bottom: 1px solid var(--line); }
-  .rr-rail { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 8px; overflow-x: auto; }
+  .rr-rail-wrap { border-top: 1px solid var(--line); }
+  .rr-btn.bm { gap: 8px; }
+  .rr-btn.bm[aria-pressed='true'] { --bmfill: var(--acc); color: var(--acc); border-color: var(--acc); }
+  .rr-bmline { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px dashed var(--acc); background: transparent; color: var(--ink); font: 500 13px Inter, sans-serif; cursor: pointer; }
+  [data-text] p, .rr-pov { scroll-margin-top: 150px; }
+  [data-text] p.bmark { position: relative; }
+  [data-text] p.bmark::before { content: ''; position: absolute; left: -26px; top: .45em; width: 12px; height: 16px; background: var(--acc); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+  .rr-chip.hasbm::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--acc); vertical-align: middle; }
+  .rr-chip.on.hasbm::after { background: var(--on); }
+  .rr-rail { max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 8px; overflow-x: auto; }
   .rr-chip { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 13px Inter, sans-serif; cursor: pointer; white-space: nowrap; transition: background .3s, color .3s, border-color .3s; }
   .rr-chip:hover { border-color: var(--acc); } .rr-chip.on { background: var(--acc); border-color: var(--acc); color: var(--on); }
   .rr-article { max-width: 700px; margin: 0 auto; padding: 90px 24px 60px; }

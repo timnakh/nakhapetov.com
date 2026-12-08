@@ -188,3 +188,44 @@ document.querySelectorAll<HTMLAnchorElement>('#hub a[href]').forEach((a) =>
     capture('hub_link_click', { href });
   }),
 );
+
+/* ---------- LoFi Lich player: poster first, YouTube iframe on demand ---------- */
+const player = document.querySelector<HTMLElement>('[data-player]');
+const tracks = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-play]'));
+
+function mountVideo(id: string, autoplay: boolean) {
+  if (!player) return;
+  player.dataset.current = id;
+  const frame = document.createElement('iframe');
+  frame.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1${autoplay ? '&autoplay=1' : ''}`;
+  frame.title = 'LoFi Lich on YouTube';
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  player.replaceChildren(frame);
+}
+
+player?.querySelector('[data-poster]')?.addEventListener('click', () => {
+  mountVideo(player.dataset.current ?? '', true);
+  capture('hub_lich_play', { video: player.dataset.current });
+});
+
+tracks.forEach((t) =>
+  t.addEventListener('click', () => {
+    if (!player) return;
+    const id = t.dataset.play ?? '';
+    tracks.forEach((x) => x.classList.toggle('on', x === t));
+    const poster = player.querySelector<HTMLElement>('[data-poster]');
+    if (poster) {
+      player.dataset.current = id;
+      const img = poster.querySelector<HTMLImageElement>('[data-thumb]');
+      if (img) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      const now = poster.querySelector('[data-nowtitle]');
+      if (now) now.textContent = t.dataset.title ?? '';
+      poster.setAttribute('aria-label', `Play ${t.dataset.title ?? ''}`);
+    } else {
+      mountVideo(id, true);
+    }
+    capture('hub_lich_pick', { video: id });
+  }),
+);
