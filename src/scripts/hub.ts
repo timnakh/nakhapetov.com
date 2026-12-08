@@ -229,3 +229,107 @@ tracks.forEach((t) =>
     capture('hub_lich_pick', { video: id });
   }),
 );
+
+/* ---------- starfield behind the hero (parallax with the mouse) ---------- */
+const canvas = document.getElementById('stars') as HTMLCanvasElement | null;
+if (canvas && !reduced) {
+  const ctx = canvas.getContext('2d');
+  type Star = { x: number; y: number; z: number; r: number; tw: number; c: string };
+  let stars: Star[] = [];
+  let w = 0;
+  let h = 0;
+  let mx = 0;
+  let my = 0;
+  let visible = true;
+  const colors = ['#EDEAF5', '#C4B5FD', '#5EEAD4', '#F0ABFC'];
+  const resize = () => {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round((w * h) / 9000);
+    stars = Array.from({ length: n }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      z: 0.2 + Math.random() * 0.8,
+      r: Math.random() < 0.08 ? 1.6 : 0.4 + Math.random() * 0.8,
+      tw: Math.random() * Math.PI * 2,
+      c: colors[Math.random() < 0.8 ? 0 : 1 + Math.floor(Math.random() * 3)],
+    }));
+  };
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', (e) => {
+    mx = e.clientX / window.innerWidth - 0.5;
+    my = e.clientY / window.innerHeight - 0.5;
+  });
+  new IntersectionObserver((en) => (visible = en[0]?.isIntersecting ?? true)).observe(canvas);
+  let t = 0;
+  const draw = () => {
+    requestAnimationFrame(draw);
+    if (!visible || !ctx) return;
+    t += 0.016;
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      const px = s.x - mx * 40 * s.z;
+      const py = s.y - my * 30 * s.z - ((t * 6 * s.z) % h);
+      const y = py < 0 ? py + h : py;
+      const a = 0.35 + 0.65 * Math.abs(Math.sin(t * (0.6 + s.z) + s.tw));
+      ctx.globalAlpha = a * (0.4 + s.z * 0.6) * Math.max(0, 1 - y / h);
+      ctx.fillStyle = s.c;
+      ctx.beginPath();
+      ctx.arc(px, y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+  draw();
+}
+
+/* ---------- reveal on scroll ---------- */
+if (!reduced && 'IntersectionObserver' in window) {
+  const sel =
+    '#deals h2, #deals > div > div > p, .proof-item, .trail-step, #builds h2, #builds .lift, #stories h2, #stories > div > div > p, .book, .lich, .flip, #contact h2, .social';
+  const els = Array.from(document.querySelectorAll<HTMLElement>(sel));
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target as HTMLElement;
+        io.unobserve(el);
+        el.classList.add('in');
+        const done = () => {
+          el.classList.remove('rv', 'in');
+          el.style.transitionDelay = '';
+        };
+        el.addEventListener('transitionend', done, { once: true });
+        window.setTimeout(done, 2000);
+      });
+    },
+    { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
+  );
+  els.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    const sibs = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
+    el.style.transitionDelay = `${Math.min(sibs, 6) * 70}ms`;
+    el.classList.add('rv');
+    io.observe(el);
+  });
+}
+
+/* ---------- magnetic buttons ---------- */
+if (!reduced && window.matchMedia('(hover: hover)').matches) {
+  document
+    .querySelectorAll<HTMLElement>('.lich-yt, header nav a:last-child, a[href^="/read"], a[href^="mailto:"], #copyemail, .lich-play')
+    .forEach((el) => {
+      el.classList.add('magnet');
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        el.style.translate = `${dx * 0.22}px ${dy * 0.3}px`;
+      });
+      el.addEventListener('mouseleave', () => (el.style.translate = ''));
+    });
+}

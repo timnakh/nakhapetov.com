@@ -33,7 +33,26 @@ const albums = [
   { id: 'k913CBj0-lY', side: 'B3', title: 'The Shadow That Sows Chill', tag: 'audio story from Dark Shards', len: '5 min' },
 ];
 
+const proof = [
+  { n: '5,000+', l: 'attendees across the conference portfolio' },
+  { n: '1,000+', l: 'executives at a single virtual event' },
+  { n: '40+', l: 'speakers sourced for each event' },
+  { n: '15–40', l: 'media placements per press release, back in PR' },
+];
+
+const trail = [
+  { y: '2013', w: 'Bosch & Siemens Home Appliances · PR' },
+  { y: '2014', w: 'STIHL · marketing & PR' },
+  { y: '2019', w: 'Ad agency · special projects' },
+  { y: '2020', w: 'Telecom · marketing lead' },
+  { y: '2021', w: 'International PR for tech' },
+  { y: '2024', w: 'VC & tech conferences' },
+];
+
+const linkedIn = 'https://www.linkedin.com/in/tim-nakhapetov/';
+
 const contactLinks = [
+  { label: 'LinkedIn', href: linkedIn, external: true },
   ...socialLinks.filter((l) => l.label !== 'Newsletter'),
   { label: 'YouTube', href: 'https://www.youtube.com/@Lo-Fi-Lich', external: true },
   { label: 'Newsletter', href: '/newsletter', external: false },
@@ -45,7 +64,7 @@ const personJsonLd = {
   name: 'Tim Nakhapetov',
   url: site.url,
   jobTitle: 'Business development, indie apps, fiction',
-  sameAs: [...personSameAs, 'https://www.youtube.com/@Lo-Fi-Lich'],
+  sameAs: [...personSameAs, linkedIn, 'https://www.youtube.com/@Lo-Fi-Lich'],
 };
 ---
 
@@ -58,6 +77,7 @@ const personJsonLd = {
 >
 <div id="hub" style="position: relative; min-height: 100vh; background: #07070B; color: #EDEAF5; font-family: Inter, system-ui, sans-serif; overflow: clip">
 
+<canvas id="stars" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 1150px; pointer-events: none; z-index: 0"></canvas>
 <div id="glow" aria-hidden="true" style="position: absolute; left: 900px; top: 360px; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; background: #8B5CF6; opacity: .15; filter: blur(110px); pointer-events: none; z-index: 0; transition: left .25s ease-out, top .25s ease-out"></div>
 <div aria-hidden="true" style="position: absolute; top: -220px; left: -180px; width: 640px; height: 640px; border-radius: 50%; background: #6D28D9; opacity: .30; filter: blur(150px); animation: drift 18s ease-in-out infinite; pointer-events: none"></div>
 <div aria-hidden="true" style="position: absolute; top: 2600px; right: -240px; width: 600px; height: 600px; border-radius: 50%; background: #0EA5A4; opacity: .14; filter: blur(160px); animation: drift 24s ease-in-out infinite reverse; pointer-events: none"></div>
@@ -193,13 +213,25 @@ const personJsonLd = {
 </div>
 </div>
 
+<div class="proof">
+{proof.map((p) => (
+<div class="proof-item"><span class="proof-n">{p.n}</span><span class="proof-l">{p.l}</span></div>
+))}
+</div>
+
+<div class="trail" aria-label="Career path">
+{trail.map((t, i) => (
+<div class={i === trail.length - 1 ? 'trail-step now' : 'trail-step'}><span class="dot" aria-hidden="true"></span><span class="yr">{t.y}</span><span class="what">{t.w}</span></div>
+))}
+</div>
+
 <div style="margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap">
 <span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">Partnerships</span>
 <span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">Sponsorship sales</span>
 <span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">International PR</span>
 <span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">Process and ops design</span>
 <span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">Remote teams</span>
-<span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">Management theory, by degree</span>
+<span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">Economics and management by training</span>
 </div>
 </div>
 </div>
@@ -375,12 +407,12 @@ const personJsonLd = {
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Crochet</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Drawing</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Fiction at 2 a.m.</span></div>
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">26 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Synths and Suno</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">26 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Midnight synths</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Film photography</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Crochet</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Drawing</span></div>
 <div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Fiction at 2 a.m.</span></div>
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">26 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Synths and Suno</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">26 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Midnight synths</span></div>
 </div>
 <div aria-hidden="true" style="height: 18px; background: repeating-linear-gradient(90deg, transparent 0px, transparent 14px, #07070B 14px, #07070B 26px); margin: 6px 0"></div>
 </div>
@@ -467,6 +499,20 @@ const personJsonLd = {
 .lich-track .side{grid-row:span 2;font:500 12px 'JetBrains Mono',monospace;color:#8F8AA3}.lich-track.on .side{color:#C4B5FD}
 .lich-track .name{font-size:17px}.lich-track .meta{font:400 12px 'JetBrains Mono',monospace;color:#8F8AA3}
 .lich-eq{margin-top:22px;display:flex;align-items:flex-end;gap:4px;height:36px}.lich-eq .bar{width:5px;height:36px}
+.proof{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.proof-item{padding:20px;border-radius:18px;border:1px solid rgba(196,181,253,.22);background:rgba(196,181,253,.05);display:flex;flex-direction:column;gap:8px;transition:transform .4s,border-color .4s}
+.proof-item:hover{transform:translateY(-4px);border-color:rgba(196,181,253,.6)}
+.proof-n{font:800 34px/1 Syne,sans-serif;color:#C4B5FD}.proof-l{font-size:13px;line-height:1.4;color:#A9A5B8}
+.trail{position:relative;margin-top:34px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding-top:22px}
+.trail::before{content:'';position:absolute;left:6px;right:6px;top:6px;height:1px;background:linear-gradient(90deg,rgba(196,181,253,.15),#C4B5FD)}
+.trail-step{position:relative;display:flex;flex-direction:column;gap:4px}
+.trail-step .dot{position:absolute;top:-22px;left:0;width:13px;height:13px;border-radius:50%;background:#07070B;border:1px solid #C4B5FD}
+.trail-step.now .dot{background:#5EEAD4;border-color:#5EEAD4;box-shadow:0 0 16px #5EEAD4}
+.trail-step .yr{font:500 12px 'JetBrains Mono',monospace;color:#8F8AA3}.trail-step .what{font-size:14px;line-height:1.35;color:#DDD9E8}
+@media (max-width:760px){.trail{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.trail::before{display:none}}
+.rv{opacity:0;translate:0 36px;filter:blur(6px);transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1),filter .9s ease,transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.rv.in{opacity:1;translate:0 0;filter:none}
+.magnet{transition:translate .25s cubic-bezier(.2,.7,.2,1)}
 </style>
 
 <script src="../scripts/hub.ts"></script>
