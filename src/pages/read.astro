@@ -1,0 +1,187 @@
+---
+import '@fontsource/literata/latin-400.css';
+import '@fontsource/literata/latin-400-italic.css';
+import '@fontsource/literata/latin-600.css';
+import HubLayout from '../layouts/HubLayout.astro';
+
+const books = [
+  {
+    id: 'one-world',
+    title: 'The Story of One World',
+    subtitle: 'Part I · a space saga in four voices',
+    blurb: 'An infiltrator, a captive, a detective and the Counselor who watches all three. Eleven chapters of cosmic intrigue.',
+    meta: '11 chapters · ~60,000 words · ≈ 4 h',
+    pdf: '/books/the-story-of-one-world.pdf',
+    file: 'The Story of One World - Tim Nakhapetov.pdf',
+    mark: 'I',
+    accent: '#A78BFA',
+    bg: '#1E1533',
+    edge: 'rgba(196,181,253,.45)',
+    tcolor: '#EDE9FE',
+  },
+  {
+    id: 'fragile-shards',
+    title: 'Fragile Shards',
+    subtitle: 'Whispers of Transience',
+    blurb: 'Twenty-two short stories written over fifteen years: sixteen fragile shards and six dark ones.',
+    meta: '22 stories · ~25,000 words · ≈ 1.5 h',
+    pdf: '/books/fragile-shards.pdf',
+    file: 'Fragile Shards - Tim Nakhapetov.pdf',
+    mark: '✦',
+    accent: '#2DD4BF',
+    bg: '#0D2427',
+    edge: 'rgba(94,234,212,.45)',
+    tcolor: '#CCFBF1',
+  },
+];
+---
+
+<HubLayout
+  title="Reading room"
+  description="Read Tim Nakhapetov's books for free: The Story of One World, a space saga, and Fragile Shards, a collection of short stories. Typeset PDFs included."
+  canonicalPath="/read"
+>
+  <div id="reader" class="rr night">
+    <header class="rr-bar">
+      <div class="rr-bar-in">
+        <div class="rr-left">
+          <a href="/" class="rr-btn ghost">← nakhapetov.com</a>
+          <button type="button" class="rr-btn" data-shelf hidden>Shelf</button>
+          <span class="rr-book" data-booktitle></span>
+        </div>
+        <div class="rr-right">
+          <button type="button" class="rr-btn sq" data-smaller aria-label="Smaller text" style="font-size: 14px">A</button>
+          <button type="button" class="rr-btn sq" data-bigger aria-label="Larger text" style="font-size: 22px">A</button>
+          <button type="button" class="rr-btn mono" data-theme>☾ night</button>
+        </div>
+      </div>
+      <div class="rr-prog" aria-hidden="true"><div data-prog></div></div>
+    </header>
+
+    <main id="shelf" class="rr-shelf">
+      <h1 class="rr-h1">The reading <em>room</em></h1>
+      <p class="rr-lede">
+        Two books, free. Pick one, get comfortable. Your place is remembered on this device, and both come as typeset PDFs if you prefer paper or an e-reader.
+      </p>
+      <div class="rr-books">
+        {
+          books.map((b) => (
+            <div class="rr-item">
+              <div class="rr-persp">
+                <button
+                  type="button"
+                  class="rr-cover"
+                  data-open={b.id}
+                  aria-label={`Open ${b.title}`}
+                  style={`--bg: ${b.bg}; --edge: ${b.edge}; --acc: ${b.accent}; --tc: ${b.tcolor}`}
+                >
+                  <span class="front">
+                    <span class="mark">{b.mark}</span>
+                    <span class="t">{b.title}</span>
+                    <span class="by">TIM NAKHAPETOV</span>
+                  </span>
+                  <span class="spine" />
+                  <span class="pages" />
+                </button>
+              </div>
+              <div class="rr-info" style={`--acc: ${b.accent}`}>
+                <h2>{b.title}</h2>
+                <div class="sub">{b.subtitle}</div>
+                <p>{b.blurb}</p>
+                <div class="rr-actions">
+                  <button type="button" class="rr-cta" data-open={b.id} data-cta={b.id}>Start reading</button>
+                  <a class="rr-btn" href={b.pdf} download={b.file}>PDF ↓</a>
+                </div>
+                <div class="meta">{b.meta}</div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </main>
+
+    <div id="reading" hidden>
+      <nav class="rr-rail-wrap" aria-label="Chapters"><div class="rr-rail" data-rail></div></nav>
+      <article class="rr-article">
+        <header class="rr-ch">
+          <div class="kicker" data-kicker></div>
+          <h2 data-chtitle></h2>
+          <div class="note" data-note></div>
+          <div class="orn" aria-hidden="true"><span></span><i></i><span></span></div>
+        </header>
+        <div data-text></div>
+        <nav class="rr-nav" aria-label="Chapter navigation">
+          <div data-prevslot></div>
+          <div data-nextslot></div>
+        </nav>
+      </article>
+    </div>
+    <p id="loading" class="rr-loading" hidden>Dusting off the shelves…</p>
+  </div>
+
+  <script is:inline type="application/json" id="books-meta" set:html={JSON.stringify(books)} />
+</HubLayout>
+
+<style is:global>
+  .rr { --bg: #0C0A12; --ink: #E9E5F2; --muted: #A8A2B8; --line: rgba(255,255,255,.12); --bar: rgba(12,10,18,.78); --acc: #A78BFA; --on: #07070B; min-height: 100vh; background: var(--bg); color: var(--ink); transition: background .5s, color .5s; }
+  .rr.paper { --bg: #F5F0E6; --ink: #24201B; --muted: #6B6358; --line: rgba(36,32,27,.16); --bar: rgba(245,240,230,.88); --on: #FFFFFF; }
+  .rr.paper[data-book='one-world'] { --acc: #6D28D9; } .rr.paper[data-book='fragile-shards'] { --acc: #0F766E; }
+  .rr.night[data-book='fragile-shards'] { --acc: #2DD4BF; }
+  .rr-bar { position: sticky; top: 0; z-index: 10; background: var(--bar); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+  .rr-bar-in { max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .rr-left, .rr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .rr-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 14px Inter, sans-serif; cursor: pointer; }
+  .rr-btn.ghost { border-color: transparent; color: var(--muted); }
+  .rr-btn.sq { width: 44px; padding: 0; font-family: 'Instrument Serif', serif; }
+  .rr-btn.mono { font: 500 13px 'JetBrains Mono', monospace; }
+  .rr-book { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; padding-left: 6px; }
+  .rr-prog { height: 2px; } .rr-prog div { height: 2px; width: 0; background: var(--acc); transition: width .15s linear; }
+  .rr-shelf { max-width: 1240px; margin: 0 auto; padding: 80px 24px 120px; }
+  .rr-h1 { margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(64px, 9vw, 140px); line-height: .9; letter-spacing: -.02em; }
+  .rr-h1 em { color: var(--acc); }
+  .rr-lede { margin: 24px 0 0; max-width: 560px; font-size: 19px; line-height: 1.6; color: var(--muted); }
+  .rr-books { margin-top: 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; }
+  .rr-item { display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
+  .rr-persp { perspective: 1000px; flex: 0 0 auto; padding: 0 24px; }
+  .rr-cover { position: relative; width: 210px; height: 306px; padding: 0; border: 0; background: transparent; cursor: pointer; transform-style: preserve-3d; transform: rotateY(-30deg); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .rr-cover:hover { transform: rotateY(-4deg) translateY(-12px); }
+  .rr-cover .front { position: absolute; inset: 0; border-radius: 3px 12px 12px 3px; background: var(--bg); border: 1px solid var(--edge); box-shadow: 24px 36px 70px rgba(0,0,0,.55); padding: 24px 18px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+  .rr-cover .mark { width: 70px; height: 70px; border-radius: 50%; border: 1px solid var(--acc); display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px; color: var(--acc); }
+  .rr-cover .t { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px; line-height: 1; color: var(--tc); }
+  .rr-cover .by { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .24em; color: var(--acc); }
+  .rr-cover .spine { position: absolute; left: 0; top: 0; width: 34px; height: 100%; transform-origin: left; transform: rotateY(90deg); background: var(--bg); filter: brightness(.7); }
+  .rr-cover .pages { position: absolute; right: 2px; top: 4px; width: 32px; height: 298px; transform-origin: right; transform: rotateY(-90deg); background: repeating-linear-gradient(90deg, #E9E4F5 0px, #E9E4F5 2px, #BDB6CF 2px, #BDB6CF 3px); }
+  .rr-info { flex: 1 1 220px; min-width: 0; }
+  .rr-info h2 { margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1; }
+  .rr-info .sub { margin-top: 6px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 21px; color: var(--acc); }
+  .rr-info p { margin: 14px 0 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .rr-info .meta { margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+  .rr-actions { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .rr-cta { min-height: 48px; padding: 0 22px; border-radius: 12px; border: 0; background: var(--acc); color: #07070B; font: 600 15px Inter, sans-serif; cursor: pointer; }
+  .rr-rail-wrap { border-bottom: 1px solid var(--line); }
+  .rr-rail { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 8px; overflow-x: auto; }
+  .rr-chip { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 13px Inter, sans-serif; cursor: pointer; white-space: nowrap; transition: background .3s, color .3s, border-color .3s; }
+  .rr-chip:hover { border-color: var(--acc); } .rr-chip.on { background: var(--acc); border-color: var(--acc); color: var(--on); }
+  .rr-article { max-width: 700px; margin: 0 auto; padding: 90px 24px 60px; }
+  .rr-ch { text-align: center; margin-bottom: 64px; animation: rrrise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .rr-ch .kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--acc); margin-bottom: 18px; }
+  .rr-ch .kicker:empty, .rr-ch .note:empty { display: none; }
+  .rr-ch h2 { margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; font-size: clamp(44px, 6vw, 76px); line-height: 1; }
+  .rr-ch .note { margin-top: 14px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: var(--acc); }
+  .rr-ch .orn { margin: 30px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .rr-ch .orn span { width: 48px; height: 1px; background: var(--acc); } .rr-ch .orn i { width: 7px; height: 7px; background: var(--acc); transform: rotate(45deg); }
+  [data-text] p { margin: 0; font-family: Literata, Georgia, serif; font-size: var(--size, 19px); line-height: 1.78; text-indent: 1.6em; hyphens: auto; }
+  [data-text] p.first { text-indent: 0; }
+  [data-text] p.first::first-letter { float: left; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 4.6em; line-height: .8; padding: .08em .12em 0 0; color: var(--acc); }
+  .rr-pov { margin: 56px 0 30px; display: flex; align-items: center; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--acc); }
+  .rr-pov::before, .rr-pov::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .rr-nav { margin-top: 90px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .rr-navbtn { width: 100%; min-height: 84px; padding: 16px 18px; box-sizing: border-box; border-radius: 16px; border: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font-family: Inter, sans-serif; }
+  .rr-navbtn.next { border-color: var(--acc); text-align: right; align-items: flex-end; }
+  .rr-navbtn small { font-size: 13px; color: var(--muted); } .rr-navbtn span { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 21px; }
+  .rr-loading { padding: 160px 24px; margin: 0; text-align: center; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 32px; color: var(--muted); }
+  @keyframes rrrise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .rr * { animation: none !important; transition: none !important; } }
+</style>
+
+<script src="../scripts/reader.ts"></script>

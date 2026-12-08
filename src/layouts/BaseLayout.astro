@@ -7,6 +7,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
 import { site } from '../data/playbook';
+import SiteHead from '../components/SiteHead.astro';
 import { socialLinks } from '../data/projects';
 
 interface Props {
@@ -21,20 +22,8 @@ interface Props {
   turnstile?: boolean;
 }
 
-const {
-  title,
-  description,
-  canonicalPath = Astro.url.pathname,
-  ogImage = '/og-home.png',
-  ogType = 'website',
-  jsonLd,
-  noindex = false,
-  turnstile = false,
-} = Astro.props;
-
-const canonical = new URL(canonicalPath, site.url).toString();
-const ogAbsolute = new URL(ogImage, site.url).toString();
-const fullTitle = title.includes(site.name) ? title : `${title} · ${site.name}`;
+const props = Astro.props;
+const canonicalPath = props.canonicalPath ?? Astro.url.pathname;
 const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
 const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY ?? '';
 ---
@@ -42,111 +31,9 @@ const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY ?? '';
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#F2EFE8" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-
-    <meta property="og:type" content={ogType} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogAbsolute} />
-    <meta property="og:site_name" content={site.name} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogAbsolute} />
-
-    {
-      jsonLd && (
-        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-      )
-    }
-    <slot name="head" />
-
-    {/* Explicit render: key may arrive at build (PUBLIC_) or via Pages middleware at request time */}
-    {
-      turnstile && (
-        <script
-          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-          async
-          defer
-        ></script>
-      )
-    }
-    {
-      posthogKey && (
-        <script is:inline define:vars={{ posthogKey }}>
-          (function (key) {
-            function boot() {
-              !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                  ((window.posthog = e),
-                  (e._i = []),
-                  (e.init = function (i, s, a) {
-                    function g(t, e) {
-                      var o = e.split('.');
-                      2 == o.length && ((t = t[o[0]]), (e = o[1]));
-                      t[e] = function () {
-                        t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
-                      };
-                    }
-                    (p = t.createElement('script')).type = 'text/javascript';
-                    p.crossOrigin = 'anonymous';
-                    p.async = !0;
-                    p.src =
-                      s.api_host.replace('.i.posthog.com', '-assets.i.posthog.com') +
-                      '/static/array.js';
-                    r = t.getElementsByTagName('script')[0];
-                    r.parentNode.insertBefore(p, r);
-                    var u = e;
-                    void 0 !== a ? (u = e[a] = []) : (a = 'posthog');
-                    u.people = u.people || [];
-                    u.toString = function (t) {
-                      var e = 'posthog';
-                      return 'posthog' !== a && (e += '.' + a), t || (e += ' (stub)'), e;
-                    };
-                    u.people.toString = function () {
-                      return u.toString(1) + '.people (stub)';
-                    };
-                    o =
-                      'init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug'.split(
-                        ' ',
-                      );
-                    for (n = 0; n < o.length; n++) g(u, o[n]);
-                    e._i.push([i, s, a]);
-                  }),
-                  (e.__SV = 1));
-              })(document, window.posthog || []);
-              posthog.init(key, {
-                api_host: 'https://eu.i.posthog.com',
-                ui_host: 'https://eu.posthog.com',
-                persistence: 'memory',
-                autocapture: false,
-                capture_pageview: false,
-                disable_session_recording: true,
-                disable_surveys: true,
-                advanced_disable_feature_flags: true,
-              });
-            }
-            if ('requestIdleCallback' in window) {
-              requestIdleCallback(boot, { timeout: 2500 });
-            } else {
-              setTimeout(boot, 1);
-            }
-          })(posthogKey);
-        </script>
-      )
-    }
+    <SiteHead {...props} canonicalPath={canonicalPath}>
+      <slot name="head" slot="head" />
+    </SiteHead>
   </head>
   <body data-posthog-key={posthogKey} data-turnstile-site-key={turnstileSiteKey}>
     <a class="sr-only" href="#main">Skip to content</a>

@@ -1,126 +1,429 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import BuildStats from '../components/BuildStats.astro';
-import { personSameAs, projects } from '../data/projects';
+import HubLayout from '../layouts/HubLayout.astro';
+import { personSameAs, socialLinks, projects } from '../data/projects';
 import { site } from '../data/playbook';
-import { milestones } from '../data/log';
-import { figNumbersForPage } from '../data/proof';
 
-const journal = projects.filter((p) => !p.featuredWorld && p.id !== 'playbook');
-const worlds = projects.filter((p) => p.featuredWorld);
-const playbookProject = projects.find((p) => p.id === 'playbook');
-const figs = figNumbersForPage('playbook');
+const ljUrl = projects.find((p) => p.id === 'lj-rpg')?.cta.href ?? 'https://lj-rpg.com';
+
+const shards = [
+  { id: 'deal', num: 'I', title: 'Dealmaker', sub: 'Partners, sponsors and investor events', tint: '#C4B5FD', a: 0, na: 0 },
+  { id: 'build', num: 'II', title: 'Builder', sub: 'Solo apps with an AI pair, live on web and Android', tint: '#5EEAD4', a: 120, na: -120 },
+  { id: 'story', num: 'III', title: 'Storyteller', sub: 'Two books and a dark synthwave channel', tint: '#F0ABFC', a: 240, na: -240 },
+];
+
+const facets = [
+  { id: 'all', rune: '∗', label: 'All classes', line: '> multiclass build: deals by day, products after hours, stories always.' },
+  { id: 'deal', rune: 'I', label: 'Dealmaker', line: '> partnerships, sponsors, investor events. everything else dims.' },
+  { id: 'build', rune: 'II', label: 'Builder', line: '> solo apps built with AI, live on web and Google Play.' },
+  { id: 'story', rune: 'III', label: 'Storyteller', line: '> two books, a synthwave channel and a film camera.' },
+];
+
+const stats = [
+  { to: 16, dec: 0, suf: '', ring: 0.55, label: 'years in the game', tint: '#C4B5FD', back: 'rgba(76,29,149,.55)', backTitle: 'One career, several save files', backText: 'PR agency, then international PR, then partnerships for investor events, then products of my own.' },
+  { to: 84, dec: 0, suf: 'K', ring: 0.67, label: 'lines of code shipped', tint: '#5EEAD4', back: 'rgba(17,94,89,.55)', backTitle: 'Life Journey RPG', backText: 'Built solo with an AI pair: web, Android, payments and subscriptions.' },
+  { to: 4, dec: 1, suf: 'B', ring: 0.79, label: 'tokens through the AI', tint: '#FCD34D', back: 'rgba(120,83,9,.5)', backTitle: 'Mostly rereading', backText: 'The bulk of it is cached context. The AI rereads the project a lot, like any good editor.' },
+  { to: 2, dec: 0, suf: '', ring: 0.91, label: 'books, free to read', tint: '#F0ABFC', back: 'rgba(112,26,117,.5)', backTitle: 'A saga and a collection', backText: 'A space saga in four voices and twenty-two short stories. Both open in the reading room below.' },
+];
+
+const contactLinks = [
+  ...socialLinks.filter((l) => l.label !== 'Newsletter'),
+  { label: 'YouTube', href: 'https://www.youtube.com/@Lo-Fi-Lich', external: true },
+  { label: 'Newsletter', href: '/newsletter', external: false },
+];
 
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Tim Nakhapetov',
   url: site.url,
-  sameAs: personSameAs,
+  jobTitle: 'Business development, indie apps, fiction',
+  sameAs: [...personSameAs, 'https://www.youtube.com/@Lo-Fi-Lich'],
 };
 ---
 
-<BaseLayout
+<HubLayout
   title="Tim Nakhapetov"
-  description="Indie developer. Small apps I shipped, and notes on how it was done — including the Indie Launch Playbook."
+  description="Dealmaker by day, builder after hours, storyteller always. Partnerships for investor events, solo apps built with AI, two free books and a dark synthwave channel."
   canonicalPath="/"
   ogImage="/og-home.png"
   jsonLd={personJsonLd}
 >
-  <section class="page-hero">
-    <div class="container hero-split">
-      <div class="hero-copy">
-        <p class="hero-caption">{site.name}</p>
-        <h1 class="hero-title" data-word-reveal>
-          I build small apps. Then I write down how it was done.
-        </h1>
-        <p class="lede">
-          Indie developer. Everything here is something I shipped or learned the hard way.
-        </p>
-        <p class="updated">Updated Nov 2026</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#projects">See projects</a>
-          <a href="/playbook" class="text-link">Get the free chapter →</a>
-        </div>
-      </div>
+<div id="hub" style="position: relative; min-height: 100vh; background: #07070B; color: #EDEAF5; font-family: Inter, system-ui, sans-serif; overflow: clip">
 
-      <aside class="hero-log" aria-labelledby="hero-log-heading">
-        <p class="margin-note" id="hero-log-heading">Log</p>
-        <ol class="milestone-log">
-          {
-            milestones.map((m) => {
-              const figN = m.fig ? figs[m.fig] : undefined;
-              return (
-                <li>
-                  <span class="milestone-date">{m.date}</span>
-                  <span class="milestone-event">
-                    {m.href ? (
-                      <a href={m.href} rel="noopener noreferrer" target="_blank">
-                        {m.event}
-                      </a>
-                    ) : (
-                      m.event
-                    )}
-                    {figN ? (
-                      <>
-                        {' '}
-                        <a class="fig-ref" href={`/playbook#evidence`}>
-                          Fig. {figN}
-                        </a>
-                      </>
-                    ) : null}
-                  </span>
-                </li>
-              );
-            })
-          }
-        </ol>
-      </aside>
-    </div>
-  </section>
+<div id="glow" aria-hidden="true" style="position: absolute; left: 900px; top: 360px; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; background: #8B5CF6; opacity: .15; filter: blur(110px); pointer-events: none; z-index: 0; transition: left .25s ease-out, top .25s ease-out"></div>
+<div aria-hidden="true" style="position: absolute; top: -220px; left: -180px; width: 640px; height: 640px; border-radius: 50%; background: #6D28D9; opacity: .30; filter: blur(150px); animation: drift 18s ease-in-out infinite; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; top: 2600px; right: -240px; width: 600px; height: 600px; border-radius: 50%; background: #0EA5A4; opacity: .14; filter: blur(160px); animation: drift 24s ease-in-out infinite reverse; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 30; background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0px, rgba(255,255,255,.018) 1px, transparent 1px, transparent 3px)"></div>
 
-  <hr class="rule container" />
+<!-- HUD -->
+<header style="position: sticky; top: 16px; z-index: 40; padding: 0 16px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<a href="#top" style="display: flex; align-items: center; gap: 14px; padding: 8px 18px 8px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.1); background: rgba(12,12,18,.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px)">
+<span style="width: 38px; height: 38px; border-radius: 50%; background: #C4B5FD; color: #07070B; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 20px">TN</span>
+<span style="display: flex; flex-direction: column; gap: 5px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #C9C5D6">LVL 16 · MULTICLASS</span>
+<span style="width: 132px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden"><span style="display: block; height: 100%; background: #5EEAD4; animation: xp 5s ease-in-out infinite"></span></span>
+</span>
+</a>
+<nav style="display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; border: 1px solid rgba(255,255,255,.1); background: rgba(12,12,18,.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); flex-wrap: wrap; font-size: 14px">
+<a href="#deals" style="padding: 10px 14px">Deals</a>
+<a href="#builds" style="padding: 10px 14px">Builds</a>
+<a href="#stories" style="padding: 10px 14px">Stories</a>
+<a href="#sound" style="padding: 10px 14px">Sound</a>
+<a href="#contact" style="padding: 10px 18px; border-radius: 999px; background: #EDEAF5; color: #07070B; font-weight: 600">Say hi</a>
+</nav>
+</div>
+</header>
 
-  <section class="section" id="projects" aria-labelledby="projects-heading">
-    <div class="container">
-      <p class="sr-only">Log entries</p>
-      <h2 class="section-title" id="projects-heading">Projects</h2>
 
-      {
-        worlds.map((project, i) => (
-          <>
-            <ProjectCard project={project} index={i} />
-            {project.id === 'lj-rpg' ? <BuildStats headingId="home-by-the-numbers" /> : null}
-          </>
-        ))
-      }
+<!-- HERO -->
+<section id="top" style="position: relative; z-index: 1">
+<div style="max-width: 1400px; margin: 0 auto; padding: 36px 24px 0">
 
-      {
-        playbookProject && (
-          <ProjectCard project={playbookProject} index={worlds.length} />
-        )
-      }
+<div id="nameblock" style="position: relative; cursor: crosshair; user-select: none; --mx: 520px; --my: 150px">
+<div aria-hidden="true" data-fit style="font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(28px, 7.9vw, 150px); line-height: .84; letter-spacing: -.045em; color: rgba(237,234,245,.04); -webkit-text-stroke: 1.5px rgba(237,234,245,.42); white-space: nowrap">
+<div data-n1>TIM</div>
+<div data-n2>NAKHAPETOV</div>
+</div>
+<div aria-hidden="true" data-fit style="position: absolute; inset: 0; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(28px, 7.9vw, 150px); line-height: .84; letter-spacing: -.045em; white-space: nowrap; background: linear-gradient(100deg, #C4B5FD 0%, #5EEAD4 45%, #F0ABFC 90%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-mask-image: radial-gradient(circle 230px at var(--mx) var(--my), #000 0%, #000 30%, transparent 100%); mask-image: radial-gradient(circle 230px at var(--mx) var(--my), #000 0%, #000 30%, transparent 100%)">
+<div data-n1>TIM</div>
+<div data-n2>NAKHAPETOV</div>
+</div>
+<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">Tim Nakhapetov</h1>
+<p class="reveal" style="position: absolute; top: 8px; right: 0; width: min(520px, 48%); margin: 0; font-size: 16px; line-height: 1.5; color: #C9C5D6; cursor: auto">I bring investors, founders and partners into one room for a living. After hours I build apps with AI, write dark fiction and make music for night drives. <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 19px; color: #EDEAF5">Sixteen years in, still refusing to pick one class.</span></p>
+</div>
 
-      {
-        journal.length > 0 && (
-          <div class="journal" style="margin-top: 2rem;">
-            {journal.map((project, i) => (
-              <ProjectCard project={project} index={worlds.length + 1 + i} />
-            ))}
-          </div>
-        )
-      }
-    </div>
-  </section>
+<div class="orbit" style="position: relative; height: 600px; margin-top: -150px; perspective: 1200px">
+<div id="stage" style="position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, -14deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1)">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 360px; height: 360px; border-radius: 50%; background: #7C3AED; filter: blur(90px); animation: breathe 6s ease-in-out infinite"></div>
+<div aria-hidden="true" class="spin" style="position: absolute; left: 50%; top: 50%; width: 640px; height: 640px; border-radius: 50%; border: 1px dashed rgba(196,181,253,.35); animation: ring 40s linear infinite"></div>
+<div aria-hidden="true" class="spin" style="position: absolute; left: 50%; top: 50%; width: 470px; height: 470px; border-radius: 50%; border: 1px solid rgba(94,234,212,.25); animation: ring 26s linear infinite reverse"></div>
+<div class="face" style="position: absolute; left: 50%; top: 50%; width: 176px; height: 176px; margin: -88px 0 0 -88px; border-radius: 50%; padding: 8px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 0 90px rgba(167,139,250,.5), inset 0 1px 0 rgba(255,255,255,.35)">
+<div style="width: 100%; height: 100%; border-radius: 50%; overflow: hidden"><img src="/img/tim-portrait.webp" width="160" height="160" alt="Portrait of Tim Nakhapetov" style="width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.55) contrast(1.05); transition: filter .6s, transform .6s"></div>
+</div>
+<div class="spin" style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; animation: orbit 32s linear infinite">
+{shards.map((c) => (
 
-  <section class="section" aria-labelledby="about-heading">
-    <div class="container">
-      <p class="margin-note">Note · author</p>
-      <h2 class="section-title" id="about-heading">About</h2>
-      <p class="lede">
-        I'm Tim. I build apps with AI tools and run them like small businesses. This site is where the projects live.
-      </p>
-    </div>
-  </section>
-</BaseLayout>
+<div style={`position: absolute; left: -92px; top: -30px; width: 184px; height: 220px; transform-style: preserve-3d; transform: rotateY(${c.a}deg) translateZ(300px) rotateY(${c.na}deg)`}>
+<div class="spin" style="width: 100%; height: 100%; animation: counter 32s linear infinite">
+<button type="button" data-card={c.id} style={`--tint: ${c.tint}; position: relative; overflow: hidden; width: 100%; height: 100%; box-sizing: border-box; padding: 22px 18px; border-radius: 26px; border: 1px solid var(--bd, rgba(255,255,255,.2)); background: rgba(20,16,32,.38); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--gl, 0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22)); color: #EDEAF5; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; font-family: Inter, sans-serif; transition: border-color .4s, box-shadow .4s`}>
+<span aria-hidden="true" style="position: absolute; right: -10px; bottom: -34px; font-family: Syne, sans-serif; font-weight: 800; font-size: 130px; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--tint); opacity: .35">{c.num}</span>
+<span style="position: relative; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px; line-height: 1">{c.title}</span>
+<span style="position: relative; width: 26px; height: 2px; border-radius: 2px; background: var(--tint)"></span>
+<span style="position: relative; font-size: 13px; line-height: 1.45; color: #C9C5D6">{c.sub}</span>
+</button>
+</div>
+</div>
+
+))}
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: -10px">
+<div style="display: inline-flex; gap: 4px; padding: 5px; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); background: rgba(12,12,18,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); flex-wrap: wrap; justify-content: center">
+{facets.map((f, i) => (
+<button type="button" class={i === 0 ? 'facet on' : 'facet'} data-facet={f.id} data-line={f.line} aria-pressed={i === 0 ? 'true' : 'false'}><span class="rune">{f.rune}</span>{f.label}</button>
+))}
+</div>
+<p id="facetline" aria-live="polite" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A9A5B8; min-height: 20px; text-align: center">{facets[0].line}</p>
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<section style="position: relative; z-index: 1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 90px 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px">
+{stats.map((s) => (
+
+<button type="button" class="flip" data-flip aria-label={`${s.label}: ${s.backTitle}`} style="height: 250px; padding: 0; border: 0; background: transparent; color: #EDEAF5; cursor: pointer; text-align: left; font-family: Inter, sans-serif">
+<div class="flip-in" style="position: relative; width: 100%; height: 100%">
+<div style="position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 26px; border: 1px solid rgba(255,255,255,.1); background: rgba(12,12,18,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 120 120" style="position: absolute; right: -26px; top: -26px; width: 150px; height: 150px; transform: rotate(-90deg)"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="6"></circle><circle cx="60" cy="60" r="50" fill="none" stroke={s.tint} stroke-width="6" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" data-ring={s.ring}></circle></svg>
+<div style="position: absolute; left: 26px; bottom: 24px; right: 26px">
+<div style={`font-family: Syne, sans-serif; font-weight: 800; font-size: 76px; line-height: .9; letter-spacing: -.03em; color: ${s.tint}`} data-count={s.to} data-dec={s.dec} data-suf={s.suf}>0</div>
+<div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 15px; color: #C9C5D6">{s.label}</span><span aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #8F8AA3">↻</span></div>
+</div>
+</div>
+<div style={`position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(180deg); border-radius: 26px; border: 1px solid ${s.tint}; background: ${s.back}; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 14px`}>
+<span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px; line-height: 1">{s.backTitle}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #DDD9E8">{s.backText}</span>
+</div>
+</div>
+</button>
+
+))}
+</div>
+</section>
+
+<!-- DEALS -->
+<section id="deals" style="position: relative; z-index: 1; transition: opacity .6s, filter .6s" data-class="deal">
+<div style="max-width: 1240px; margin: 0 auto; padding: 110px 24px 60px; display: flex; flex-wrap: wrap; gap: 40px">
+<div aria-hidden="true" style="flex: 0 0 auto; writing-mode: vertical-rl; transform: rotate(180deg); font-family: Syne, sans-serif; font-weight: 800; font-size: 120px; line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(196,181,253,.45)">DEALS</div>
+<div style="flex: 1 1 600px; min-width: 0">
+<div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap">
+<h2 style="flex: 1 1 520px; margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.02">By day I turn <span style="font-style: italic; color: #C4B5FD">cold leads</span> into partners who actually show up.</h2>
+<div aria-hidden="true" style="flex: 0 0 auto; position: relative; width: 136px; height: 136px">
+<svg class="badge" viewBox="0 0 120 120" style="width: 136px; height: 136px; display: block"><defs><path id="bp1" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"></path></defs><text style="font-family: 'JetBrains Mono', monospace; font-size: 8.6px; letter-spacing: 1.6px; fill: #C4B5FD"><textPath href="#bp1" textLength="296">CLASS I ✦ DEALMAKER ✦ BY DAY ✦ </textPath></text></svg>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: Syne, sans-serif; font-weight: 800; font-size: 36px; color: #C4B5FD">I</span>
+</div>
+</div>
+<p style="margin: 24px 0 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: #A9A5B8">Business development for international virtual conferences where LPs, fund managers, family offices and private equity meet founders. Media partners and sponsors are mine from first message to delivered promotion. Before that: five years of international PR, then team lead and operations design.</p>
+
+<div style="margin-top: 56px; padding: 40px 32px 32px; border-radius: 28px; border: 1px solid rgba(255,255,255,.08); background: rgba(12,12,18,.5); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px)">
+<div style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 28px; line-height: 1">The loop I run every week</div>
+<div style="position: relative; margin: 34px 12px 0">
+<div aria-hidden="true" style="position: absolute; top: 15px; left: 0; right: 0; height: 1px; border-top: 1px dashed rgba(196,181,253,.45)"></div>
+<div aria-hidden="true" style="position: absolute; top: 9px; left: 0; right: 0; height: 14px"><span style="position: absolute; top: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 18px #5EEAD4, 0 0 40px rgba(94,234,212,.8); animation: travel 4.5s cubic-bezier(.6,0,.4,1) infinite"></span></div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid #C4B5FD; background: #07070B; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C4B5FD">1</span><span style="font-size: 15px; font-weight: 600">Cold lead</span><span style="font-size: 13px; line-height: 1.4; color: #8F8AA3">vetted for fit and geography</span></div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid #C4B5FD; background: #07070B; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C4B5FD">2</span><span style="font-size: 15px; font-weight: 600">First call</span><span style="font-size: 13px; line-height: 1.4; color: #8F8AA3">what they need, not what we sell</span></div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid #C4B5FD; background: #07070B; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C4B5FD">3</span><span style="font-size: 15px; font-weight: 600">Terms</span><span style="font-size: 13px; line-height: 1.4; color: #8F8AA3">exact dates, exact deliverables</span></div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid #C4B5FD; background: #07070B; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C4B5FD">4</span><span style="font-size: 15px; font-weight: 600">Signed</span><span style="font-size: 13px; line-height: 1.4; color: #8F8AA3">both sides know who owes what</span></div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid #5EEAD4; background: #5EEAD4; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #07070B">✓</span><span style="font-size: 15px; font-weight: 600">Delivered</span><span style="font-size: 13px; line-height: 1.4; color: #8F8AA3">and they come back next event</span></div>
+</div>
+</div>
+</div>
+
+<div style="margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap">
+<span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">Partnerships</span>
+<span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">Sponsorship sales</span>
+<span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">International PR</span>
+<span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">Process and ops design</span>
+<span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">Remote teams</span>
+<span style="padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #C9C5D6">Management theory, by degree</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BUILDS -->
+<section id="builds" style="position: relative; z-index: 1; transition: opacity .6s, filter .6s" data-class="build">
+<div style="max-width: 1240px; margin: 0 auto; padding: 90px 24px 60px; display: flex; flex-wrap: wrap-reverse; gap: 40px">
+<div style="flex: 1 1 600px; min-width: 0">
+<div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap">
+<h2 style="flex: 1 1 520px; margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.02">After hours I ship apps with an <span style="font-style: italic; color: #5EEAD4">AI pair</span> and a stubborn product brain.</h2>
+<div aria-hidden="true" style="flex: 0 0 auto; position: relative; width: 136px; height: 136px">
+<svg class="badge" viewBox="0 0 120 120" style="width: 136px; height: 136px; display: block"><defs><path id="bp2" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"></path></defs><text style="font-family: 'JetBrains Mono', monospace; font-size: 8.6px; letter-spacing: 1.6px; fill: #5EEAD4"><textPath href="#bp2" textLength="296">CLASS II ✦ BUILDER ✦ AFTER HOURS ✦ </textPath></text></svg>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: Syne, sans-serif; font-weight: 800; font-size: 36px; color: #5EEAD4">II</span>
+</div>
+</div>
+
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 20px">
+<a href={ljUrl} target="_blank" rel="noopener" class="lift" style="flex: 2 1 520px; min-width: 0; border-radius: 24px; border: 1px solid rgba(255,255,255,.1); background: rgba(12,12,18,.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); overflow: hidden; display: block">
+<div style="display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.08)">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #F87171"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #FCD34D"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #4ADE80"></span>
+<span style="margin-left: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3">~/life-journey-rpg — changelog</span>
+</div>
+<div style="padding: 30px 30px 34px">
+<div style="font-family: 'Instrument Serif', serif; font-size: 48px; line-height: 1">Life Journey <span style="font-style: italic; color: #5EEAD4">RPG</span></div>
+<p style="margin: 14px 0 0; max-width: 520px; font-size: 16px; line-height: 1.6; color: #C9C5D6">Your day as a dark-fantasy campaign: quests, habits, a focus timer, weekly bosses and an AI chronicler who turns finished tasks into story chapters.</p>
+<div style="margin-top: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 2; color: #A9A5B8">
+<div><span style="color: #5EEAD4">✓</span> 2025-11 · lj-rpg.com opens to the public</div>
+<div><span style="color: #5EEAD4">✓</span> 2026-10 · web payments go live</div>
+<div><span style="color: #5EEAD4">✓</span> 2026-11 · Android app live on Google Play</div>
+<div><span style="color: #5EEAD4">✓</span> 2026-11 · subscriptions inside the Play build</div>
+<div><span style="color: #C4B5FD">&gt;</span> next: year-end chronicle cards<span style="animation: blink 1s steps(1) infinite; color: #5EEAD4">▌</span></div>
+</div>
+<div style="margin-top: 28px; display: flex; gap: 36px; flex-wrap: wrap">
+<div><div style="font-family: Syne, sans-serif; font-weight: 800; font-size: 30px">84K</div><div style="font-size: 12px; color: #8F8AA3">lines of code</div></div>
+<div><div style="font-family: Syne, sans-serif; font-weight: 800; font-size: 30px">4.0B</div><div style="font-size: 12px; color: #8F8AA3">tokens through the AI</div></div>
+<div><div style="font-family: Syne, sans-serif; font-weight: 800; font-size: 30px">1</div><div style="font-size: 12px; color: #8F8AA3">developer, no team</div></div>
+</div>
+</div>
+</a>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<a href="/playbook" class="lift" style="display: flex; border-radius: 18px; background: #EDEAF5; color: #07070B; border: 1px solid #EDEAF5; overflow: hidden">
+<span style="flex: 0 0 52px; border-right: 2px dashed rgba(7,7,11,.3); display: flex; align-items: center; justify-content: center; background: #C4B5FD"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .2em; color: #07070B">ADMIT ONE · FREE</span></span>
+<span style="flex: 1; padding: 24px 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.02">The Indie Launch <span style="font-style: italic">Playbook</span></span>
+<span style="font-size: 14px; line-height: 1.5; color: #2E2A3D">From a vibe-coded app to a paid product: payments, Google Play, subscriptions, plus an AI pack.</span>
+<span style="font-size: 14px; font-weight: 600; color: #6D28D9">Get the first chapter →</span>
+</span>
+</a>
+<a href="/newsletter" class="lift" style="flex: 1; display: flex; align-items: center; gap: 20px; padding: 24px; border-radius: 18px; border: 1px dashed rgba(94,234,212,.4); background: rgba(94,234,212,.04)">
+<span aria-hidden="true" style="flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; border: 3px solid rgba(94,234,212,.18); border-top-color: #5EEAD4; animation: spin 1.4s linear infinite"></span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 26px; line-height: 1.1">Loading 2027: a small app roughly every month</span><span style="font-size: 14px; color: #5EEAD4">See them first in the newsletter →</span></span>
+</a>
+</div>
+</div>
+</div>
+<div aria-hidden="true" style="flex: 0 0 auto; writing-mode: vertical-rl; font-family: Syne, sans-serif; font-weight: 800; font-size: 120px; line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(94,234,212,.45)">BUILDS</div>
+</div>
+</section>
+
+<!-- STORIES -->
+<section id="stories" style="position: relative; z-index: 1; transition: opacity .6s, filter .6s" data-class="story">
+<div style="max-width: 1240px; margin: 0 auto; padding: 90px 24px 40px; display: flex; flex-wrap: wrap; gap: 40px">
+<div aria-hidden="true" style="flex: 0 0 auto; writing-mode: vertical-rl; transform: rotate(180deg); font-family: Syne, sans-serif; font-weight: 800; font-size: 120px; line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(240,171,252,.45)">STORIES</div>
+<div style="flex: 1 1 600px; min-width: 0">
+<div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap">
+<h2 style="flex: 1 1 520px; margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.02">I write science fiction for people who like their heroes <span style="font-style: italic; color: #F0ABFC">very tired</span>.</h2>
+<div aria-hidden="true" style="flex: 0 0 auto; position: relative; width: 136px; height: 136px">
+<svg class="badge" viewBox="0 0 120 120" style="width: 136px; height: 136px; display: block"><defs><path id="bp3" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"></path></defs><text style="font-family: 'JetBrains Mono', monospace; font-size: 8.6px; letter-spacing: 1.6px; fill: #F0ABFC"><textPath href="#bp3" textLength="296">CLASS III ✦ STORYTELLER ✦ ALWAYS ✦ </textPath></text></svg>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: Syne, sans-serif; font-weight: 800; font-size: 36px; color: #F0ABFC">III</span>
+</div>
+</div>
+<p style="margin: 22px 0 0; max-width: 600px; font-size: 18px; line-height: 1.6; color: #A9A5B8">Two books, free. Read them right here in the reading room, or take a typeset PDF with you. New chapters land on my blog, <a href="https://tim-nakhapetov.medium.com" style="color: #F0ABFC; border-bottom: 1px solid rgba(240,171,252,.4)">Cozy Dark Lair</a>.</p>
+
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 48px">
+<div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap">
+<div style="perspective: 900px; flex: 0 0 auto; padding: 0 22px">
+<div class="book" style="position: relative; width: 180px; height: 262px; transform-style: preserve-3d; transform: rotateY(-32deg)">
+<div style="position: absolute; inset: 0; border-radius: 3px 10px 10px 3px; background: #1E1533; border: 1px solid rgba(196,181,253,.45); box-shadow: 20px 30px 60px rgba(0,0,0,.6); padding: 18px 16px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 140 90" style="width: 140px; height: 90px; margin-top: 18px"><ellipse cx="70" cy="45" rx="66" ry="24" fill="none" stroke="#C4B5FD" stroke-opacity=".6"></ellipse><ellipse cx="70" cy="45" rx="46" ry="16" fill="none" stroke="#C4B5FD" stroke-opacity=".45" stroke-dasharray="2 3"></ellipse><circle cx="70" cy="45" r="10" fill="#8B5CF6"></circle><circle cx="128" cy="52" r="2.5" fill="#C4B5FD"></circle><circle cx="20" cy="33" r="2.5" fill="#C4B5FD"></circle></svg>
+<span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 25px; line-height: 1; color: #EDE9FE">The Story of One World</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .24em; color: #C4B5FD">TIM NAKHAPETOV</span>
+</div>
+<div style="position: absolute; left: 0; top: 0; width: 30px; height: 100%; transform-origin: left; transform: rotateY(90deg); background: #1E1533; filter: brightness(.7); border: 1px solid rgba(196,181,253,.45)"></div>
+<div style="position: absolute; right: 2px; top: 4px; width: 28px; height: 254px; transform-origin: right; transform: rotateY(-90deg); background: repeating-linear-gradient(90deg, #E9E4F5 0px, #E9E4F5 2px, #BDB6CF 2px, #BDB6CF 3px)"></div>
+</div>
+</div>
+<div style="flex: 1 1 200px; min-width: 0">
+<div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.02">The Story of One World</div>
+<div style="margin-top: 6px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 20px; color: #C4B5FD">Part I · a space saga in four voices</div>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: #A9A5B8">An infiltrator, a captive, a detective and the Counselor who watches all three. Eleven chapters of cosmic intrigue.</p>
+<div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap">
+<a href="/read#one-world" style="min-height: 46px; display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; border-radius: 12px; background: #C4B5FD; color: #07070B; font-size: 15px; font-weight: 600">Open in the reading room</a>
+<a href="/books/the-story-of-one-world.pdf" download="The Story of One World - Tim Nakhapetov.pdf" style="min-height: 46px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); font-size: 15px">PDF ↓</a>
+</div>
+<div style="margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3">11 chapters · ~60,000 words · ≈ 4 h</div>
+</div>
+</div>
+<div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap">
+<div style="perspective: 900px; flex: 0 0 auto; padding: 0 22px">
+<div class="book" style="position: relative; width: 180px; height: 262px; transform-style: preserve-3d; transform: rotateY(-32deg)">
+<div style="position: absolute; inset: 0; border-radius: 3px 10px 10px 3px; background: #0D2427; border: 1px solid rgba(94,234,212,.45); box-shadow: 20px 30px 60px rgba(0,0,0,.6); padding: 18px 16px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 140 90" style="width: 140px; height: 90px; margin-top: 18px"><g fill="none" stroke="#5EEAD4" stroke-opacity=".7"><path d="M20 30 L46 12 L52 40 Z"></path><path d="M70 20 L98 8 L104 36 L80 46 Z"></path><path d="M30 64 L60 54 L50 84 Z"></path><path d="M92 58 L122 50 L116 80 Z"></path><path d="M62 60 L72 40 L84 62 Z"></path></g></svg>
+<span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 25px; line-height: 1; color: #CCFBF1">Fragile Shards</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .24em; color: #5EEAD4">TIM NAKHAPETOV</span>
+</div>
+<div style="position: absolute; left: 0; top: 0; width: 30px; height: 100%; transform-origin: left; transform: rotateY(90deg); background: #0D2427; filter: brightness(.7); border: 1px solid rgba(94,234,212,.45)"></div>
+<div style="position: absolute; right: 2px; top: 4px; width: 28px; height: 254px; transform-origin: right; transform: rotateY(-90deg); background: repeating-linear-gradient(90deg, #E9E4F5 0px, #E9E4F5 2px, #BDB6CF 2px, #BDB6CF 3px)"></div>
+</div>
+</div>
+<div style="flex: 1 1 200px; min-width: 0">
+<div style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.02">Fragile Shards</div>
+<div style="margin-top: 6px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 20px; color: #5EEAD4">Whispers of Transience</div>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: #A9A5B8">Twenty-two short stories written over fifteen years: sixteen fragile shards and six dark ones. Mystical, surreal, sometimes dark.</p>
+<div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap">
+<a href="/read#fragile-shards" style="min-height: 46px; display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; border-radius: 12px; background: #5EEAD4; color: #07070B; font-size: 15px; font-weight: 600">Open in the reading room</a>
+<a href="/books/fragile-shards.pdf" download="Fragile Shards - Tim Nakhapetov.pdf" style="min-height: 46px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); font-size: 15px">PDF ↓</a>
+</div>
+<div style="margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3">22 stories · ~25,000 words · ≈ 1.5 h</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SOUND -->
+<section id="sound" style="position: relative; z-index: 1; transition: opacity .6s, filter .6s" data-class="story">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 40px">
+<a href="https://www.youtube.com/@Lo-Fi-Lich" style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding: 48px; border-radius: 32px; border: 1px solid rgba(255,255,255,.08); background: rgba(12,12,18,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px)">
+<div style="position: relative; flex: 0 0 auto; width: 300px; height: 300px">
+<div class="vinyl" style="width: 300px; height: 300px; border-radius: 50%; background: repeating-radial-gradient(circle, #111018 0px, #111018 3px, #1C1A26 4px, #111018 5px); box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center">
+<div style="width: 112px; height: 112px; border-radius: 50%; background: #8B5CF6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #07070B">
+<span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 15px">LOFI LICH</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 9px">SIDE A · 33⅓</span>
+<span style="margin-top: 6px; width: 8px; height: 8px; border-radius: 50%; background: #07070B"></span>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; top: -14px; right: -18px; width: 8px; height: 170px; border-radius: 4px; background: #C9C5D6; transform: rotate(24deg); transform-origin: top; box-shadow: 0 10px 20px rgba(0,0,0,.5)"></div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(44px, 5vw, 72px); line-height: .95">LOFI <span style="color: transparent; -webkit-text-stroke: 1px #EDEAF5">LICH</span></div>
+<p style="margin: 16px 0 0; max-width: 520px; font-size: 16px; line-height: 1.6; color: #C9C5D6">Dark synthwave, doomgaze and ambient on YouTube. Concept albums for night drives and long deploys.</p>
+<div style="margin-top: 24px; border-top: 1px solid rgba(255,255,255,.1)">
+<div style="display: flex; gap: 18px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3; width: 26px">A1</span><span style="flex: 1; font-size: 17px">Ghost Station</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3">synthwave / doomgaze</span></div>
+<div style="display: flex; gap: 18px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3; width: 26px">A2</span><span style="flex: 1; font-size: 17px">UNIT-300</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3">doom / dark ambient</span></div>
+<div style="display: flex; gap: 18px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3; width: 26px">B1</span><span style="flex: 1; font-size: 17px">Road Songs for the End of Everything</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3">neo-classical</span></div>
+</div>
+<div aria-hidden="true" style="margin-top: 22px; display: flex; align-items: flex-end; gap: 4px; height: 36px">
+<span class="bar" style="width: 5px; height: 36px; background: #C4B5FD; animation-delay: 0s"></span><span class="bar" style="width: 5px; height: 36px; background: #A78BFA; animation-delay: .3s"></span><span class="bar" style="width: 5px; height: 36px; background: #5EEAD4; animation-delay: .1s"></span><span class="bar" style="width: 5px; height: 36px; background: #C4B5FD; animation-delay: .55s"></span><span class="bar" style="width: 5px; height: 36px; background: #8B5CF6; animation-delay: .2s"></span><span class="bar" style="width: 5px; height: 36px; background: #5EEAD4; animation-delay: .7s"></span><span class="bar" style="width: 5px; height: 36px; background: #A78BFA; animation-delay: .4s"></span><span class="bar" style="width: 5px; height: 36px; background: #C4B5FD; animation-delay: .15s"></span><span class="bar" style="width: 5px; height: 36px; background: #8B5CF6; animation-delay: .6s"></span><span class="bar" style="width: 5px; height: 36px; background: #5EEAD4; animation-delay: .35s"></span>
+</div>
+</div>
+</a>
+</div>
+</section>
+
+<!-- FILM STRIP -->
+<section style="position: relative; z-index: 1; transition: opacity .6s, filter .6s" data-class="story; padding: 60px 0 40px">
+<div style="background: #120E08; border-top: 1px solid #2A2216; border-bottom: 1px solid #2A2216; overflow: hidden; transform: rotate(-1deg)">
+<div aria-hidden="true" style="height: 18px; background: repeating-linear-gradient(90deg, transparent 0px, transparent 14px, #07070B 14px, #07070B 26px); margin: 6px 0"></div>
+<div class="strip" style="display: flex; width: max-content; gap: 10px; padding: 0 5px">
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Film photography</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Knitting</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Drawing</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Fiction at 2 a.m.</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">26 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Synths and Suno</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Film photography</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Knitting</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Drawing</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Fiction at 2 a.m.</span></div>
+<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">26 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Synths and Suno</span></div>
+</div>
+<div aria-hidden="true" style="height: 18px; background: repeating-linear-gradient(90deg, transparent 0px, transparent 14px, #07070B 14px, #07070B 26px); margin: 6px 0"></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="position: relative; z-index: 1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 130px 24px 56px">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; font-size: clamp(90px, 15vw, 230px); line-height: .85; letter-spacing: -.03em"><span class="lt">L</span><span class="lt">e</span><span class="lt">t</span><span class="lt">'</span><span class="lt">s</span> <span class="lt" style="color: #C4B5FD">t</span><span class="lt" style="color: #C4B5FD">a</span><span class="lt" style="color: #C4B5FD">l</span><span class="lt" style="color: #C4B5FD">k</span><span class="lt" style="color: #5EEAD4">.</span></h2>
+<div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #A9A5B8">A partnership, a product idea, or a good story. I answer all three, usually faster than you expect.</p>
+<div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+<a href="mailto:hello@nakhapetov.com" style="font-family: 'Instrument Serif', serif; font-size: clamp(34px, 4vw, 54px); line-height: 1; border-bottom: 2px solid #C4B5FD; padding-bottom: 6px">hello@nakhapetov.com</a>
+<button type="button" id="copyemail" style="min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.04); color: #EDEAF5; font: 500 14px 'JetBrains Mono', monospace; cursor: pointer">copy email</button>
+</div>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+{contactLinks.map((l) => (
+<a href={l.href} class="lift social" target={l.external ? '_blank' : undefined} rel={l.external ? 'me noopener' : undefined}><span>{l.label}</span><span class="arr">↗</span></a>
+))}
+</div>
+</div>
+<div style="margin-top: 72px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F8AA3">
+<span>© 2026 Tim Nakhapetov · save point reached</span>
+<a href="/privacy" style="color: #8F8AA3">Privacy</a>
+</div>
+</div>
+</section>
+
+</div>
+
+</HubLayout>
+
+<style is:global>
+
+#hub a:hover{color:#C4B5FD}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes eq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes orbit{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}@keyframes counter{from{transform:rotateY(0)}to{transform:rotateY(-360deg)}}
+@keyframes ring{from{transform:translate(-50%,-50%) rotateX(76deg) rotateZ(0)}to{transform:translate(-50%,-50%) rotateX(76deg) rotateZ(360deg)}}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.5}50%{transform:translate(-50%,-50%) scale(1.2);opacity:.85}}
+@keyframes travel{0%{left:0%}100%{left:100%}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes blink{50%{opacity:0}}@keyframes xp{0%,100%{width:62%}50%{width:88%}}
+.orbit:hover .spin{animation-play-state:paused}
+.lift{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s}.lift:hover{transform:translateY(-8px) rotate(-.6deg);border-color:rgba(196,181,253,.5)!important}
+.lt{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1),color .3s}.lt:hover{transform:translateY(-16px) rotate(-8deg);color:#5EEAD4}
+.book{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.book:hover{transform:rotateY(-6deg) translateY(-10px)!important}
+.vinyl{animation:spin 6s linear infinite}.vinyl:hover{animation-duration:1.2s}.badge{animation:spin 22s linear infinite}
+.flip{perspective:1000px}.flip-in{transition:transform .8s cubic-bezier(.3,.8,.2,1);transform-style:preserve-3d}.flip:hover .flip-in{transform:rotateY(180deg)!important}
+.face:hover img{filter:none!important;transform:scale(1.08)}
+.bar{transform-origin:bottom;animation:eq 1.1s ease-in-out infinite}.reveal{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.strip{animation:ticker 50s linear infinite}.strip:hover{animation-play-state:paused}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.facet{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:transparent;color:#EDEAF5;font:500 15px Inter,sans-serif;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:8px}
+.facet.on{background:#C4B5FD;color:#07070B}.facet .rune{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6}
+[data-card].on{--bd:var(--tint);--gl:0 0 50px color-mix(in srgb,var(--tint) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+[data-class].dim{opacity:.2;filter:grayscale(1) blur(2px)}
+.social{padding:16px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);display:flex;justify-content:space-between;font-size:15px}.social .arr{color:#8F8AA3}
+@media (max-width:760px){header nav a:not(:last-child){display:none}.flip{height:190px!important}#nameblock p{position:static!important;width:auto!important;margin-top:20px!important}.orbit{transform:scale(.62);margin-top:-120px!important;margin-bottom:-110px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+
+<script src="../scripts/hub.ts"></script>
