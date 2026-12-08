@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="N">
-  <style>
-    .light { display: block; }
-    .dark { display: none; }
-    @media (prefers-color-scheme: dark) {
-      .light { display: none; }
-      .dark { display: block; }
-    }
-  </style>
-  <!-- Light theme: cream key, black N -->
-  <g class="light">
-    <rect width="128" height="128" rx="28" ry="28" fill="#F2EFE8"/>
-    <path fill="#111111" d="M20.4 24.1h14.6L64.6 78.2V24.1h14.6v68.7H64.6L35 38.7v54.1H20.4V24.1z"/>
-    <rect x="86.8" y="83.7" width="20.9" height="9.2" fill="#1F3BFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Tim Nakhapetov">
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C4B5FD"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <radialGradient id="g" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#7C3AED" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#0B0912"/>
+  <circle cx="64" cy="64" r="52" fill="url(#g)"/>
+  <g transform="rotate(-22 64 64)">
+    <path d="M14 64a50 17 0 0 1 100 0" fill="none" stroke="#C4B5FD" stroke-width="6" stroke-linecap="round" opacity=".55"/>
   </g>
-  <!-- Dark theme: dark key, cream N -->
-  <g class="dark">
-    <rect width="128" height="128" rx="28" ry="28" fill="#1A1A1A"/>
-    <path fill="#F2EFE8" d="M20.4 24.1h14.6L64.6 78.2V24.1h14.6v68.7H64.6L35 38.7v54.1H20.4V24.1z"/>
-    <rect x="86.8" y="83.7" width="20.9" height="9.2" fill="#1F3BFF"/>
+  <circle cx="64" cy="64" r="23" fill="url(#p)"/>
+  <g transform="rotate(-22 64 64)">
+    <path d="M114 64a50 17 0 0 1 -100 0" fill="none" stroke="#C4B5FD" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="102" cy="75" r="8" fill="#5EEAD4"/>
   </g>
 </svg>
