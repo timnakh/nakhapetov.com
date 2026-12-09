@@ -1,0 +1,232 @@
+---
+const utm = 'utm_source=nakhapetov.com&utm_medium=hub&utm_campaign=main_quest';
+const web = `https://lj-rpg.com/?${utm}`;
+const play = `https://play.google.com/store/apps/details?id=com.ljrpg.app&referrer=${encodeURIComponent(utm)}`;
+const quests = [
+  { t: 'Answer the ravens (3 emails)', d: 'easy', xp: 20 },
+  { t: 'Twenty minutes in the frozen yard', d: 'easy', xp: 20 },
+  { t: 'Write 500 words by candlelight', d: 'hard', xp: 45 },
+  { t: 'Fix the bug before supper', d: 'epic', xp: 65 },
+];
+---
+
+<section id="play" class="mq-wrap" data-class="build" style="transition: opacity .6s, filter .6s">
+  <div class="mq">
+    <div class="mq-copy">
+      <div class="mq-kicker"><span class="mq-dot" aria-hidden="true"></span>Main quest · my product</div>
+      <h2 class="mq-title">Life Journey <em>RPG</em></h2>
+      <p class="mq-sub">Close your tasks. Play the campaign.</p>
+      <p class="mq-text">Your to-do list as a dark-fantasy campaign. Quests earn XP, habits keep streaks, your week becomes a map with camps and bosses, and an AI Chronicler writes each day into a chapter of your story.</p>
+      <ul class="mq-chips" aria-label="Features">
+        <li>Campaign map</li><li>Weekly bosses</li><li>Rituals &amp; streaks</li><li>Parties with friends</li><li>AI Chronicler</li><li>Focus timer</li>
+      </ul>
+      <div class="mq-ctas">
+        <a class="mq-btn primary" href={web} target="_blank" rel="noopener">
+          <span aria-hidden="true">⚔</span><span>Play in the browser</span>
+        </a>
+        <a class="mq-btn play" href={play} target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20"><path d="M1 1.2 10.6 10 1 18.8c-.3-.2-.5-.6-.5-1V2.2c0-.4.2-.8.5-1Z" fill="#34D399"/><path d="M13.7 6.9 10.6 10 1 1.2c.3-.2.8-.3 1.2-.1l11.5 5.8Z" fill="#60A5FA"/><path d="M13.7 13.1 2.2 18.9c-.4.2-.9.1-1.2-.1L10.6 10l3.1 3.1Z" fill="#F87171"/><path d="m16.9 8.5-3.2-1.6-3.1 3.1 3.1 3.1 3.2-1.6c1-.6 1-2.4 0-3Z" fill="#FBBF24"/></svg>
+          <span class="mq-btn-2"><small>Get it on</small>Google Play</span>
+        </a>
+      </div>
+      <p class="mq-note">Free to start · web and Android · built solo with an AI pair</p>
+    </div>
+
+    <div class="mq-demo" data-quest aria-label="Try a day in Life Journey RPG">
+      <div class="mq-demo-head">
+        <span>Try a day</span>
+        <button type="button" class="mq-reset" data-q-reset aria-label="Reset the demo">↺</button>
+      </div>
+      <div class="mq-hero">
+        <div class="mq-ava" aria-hidden="true">☠</div>
+        <div class="mq-hero-info">
+          <div class="mq-hero-name">Wanderer · <span data-q-lvl>Lvl 7</span></div>
+          <div class="mq-bar xp"><i data-q-xp style="width: 35%"></i></div>
+          <div class="mq-hero-meta"><span data-q-xptext>35 / 100 XP</span><span data-q-streak>🔥 6-day streak</span></div>
+        </div>
+      </div>
+      <div class="mq-boss" data-q-boss>
+        <div class="mq-boss-row"><span>Weekly boss · <b>The Procrastination Wraith</b></span><span data-q-hp>100%</span></div>
+        <div class="mq-bar hp"><i data-q-hpbar style="width: 100%"></i></div>
+      </div>
+      <ul class="mq-list">
+        {quests.map((q, i) => (
+          <li>
+            <button type="button" class="mq-q" data-q={i} data-xp={q.xp} aria-pressed="false">
+              <span class="mq-check" aria-hidden="true"></span>
+              <span class="mq-qt">{q.t}</span>
+              <span class={`mq-d ${q.d}`}>{q.d}</span>
+              <span class="mq-xp">+{q.xp} XP</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="mq-chron" data-q-chron hidden>
+        <div class="mq-chron-h">✒ The Chronicler writes</div>
+        <p data-q-chrontext></p>
+        <a class="mq-chron-cta" href={web} target="_blank" rel="noopener">Now do it with your real day →</a>
+      </div>
+      <div class="mq-pop" data-q-pop aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-quest]');
+  if (root) {
+    const qs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-q]'));
+    const xpBar = root.querySelector<HTMLElement>('[data-q-xp]')!;
+    const xpText = root.querySelector<HTMLElement>('[data-q-xptext]')!;
+    const lvlEl = root.querySelector<HTMLElement>('[data-q-lvl]')!;
+    const hpBar = root.querySelector<HTMLElement>('[data-q-hpbar]')!;
+    const hpText = root.querySelector<HTMLElement>('[data-q-hp]')!;
+    const boss = root.querySelector<HTMLElement>('[data-q-boss]')!;
+    const chron = root.querySelector<HTMLElement>('[data-q-chron]')!;
+    const chronText = root.querySelector<HTMLElement>('[data-q-chrontext]')!;
+    const pop = root.querySelector<HTMLElement>('[data-q-pop]')!;
+    const streak = root.querySelector<HTMLElement>('[data-q-streak]')!;
+    const STORY = 'Day 4. The hero answered the ravens, walked the frozen yard and wrote by candlelight until the wax ran out. The bug fell before supper, and the Wraith with it.';
+    const capture = (e: string, p: Record<string, unknown> = {}) =>
+      (window as unknown as { posthog?: { capture: (e: string, p?: Record<string, unknown>) => void } }).posthog?.capture(e, { site: 'hub', ...p });
+    let lvl = 7, xp = 35, typing = 0, touched = false;
+    const total = qs.reduce((s, q) => s + Number(q.dataset.xp), 0);
+
+    function popup(text: string, big = false) {
+      const s = document.createElement('span');
+      s.className = big ? 'big' : '';
+      s.textContent = text;
+      pop.appendChild(s);
+      setTimeout(() => s.remove(), 1600);
+    }
+    function render() {
+      xpBar.style.width = `${xp}%`;
+      xpText.textContent = `${xp} / 100 XP`;
+      lvlEl.textContent = `Lvl ${lvl}`;
+      const dealt = qs.filter((q) => q.getAttribute('aria-pressed') === 'true').reduce((s, q) => s + Number(q.dataset.xp), 0);
+      const hp = Math.max(0, Math.round(100 - (dealt / total) * 100));
+      hpBar.style.width = `${hp}%`;
+      hpText.textContent = hp ? `${hp}%` : 'defeated';
+      boss.classList.toggle('dead', hp === 0);
+      if (hp === 0 && chron.hidden) {
+        chron.hidden = false;
+        streak.textContent = '🔥 7-day streak';
+        popup('BOSS DEFEATED', true);
+        capture('hub_quest_demo_done');
+        chronText.textContent = '';
+        let i = 0;
+        clearInterval(typing);
+        typing = window.setInterval(() => {
+          chronText.textContent = STORY.slice(0, ++i);
+          if (i >= STORY.length) clearInterval(typing);
+        }, 22);
+      }
+    }
+    qs.forEach((q) =>
+      q.addEventListener('click', () => {
+        if (q.getAttribute('aria-pressed') === 'true') return;
+        if (!touched) { touched = true; capture('hub_quest_demo_start'); }
+        q.setAttribute('aria-pressed', 'true');
+        const gain = Number(q.dataset.xp);
+        popup(`+${gain} XP`);
+        xp += gain;
+        if (xp >= 100) {
+          xp -= 100;
+          lvl += 1;
+          setTimeout(() => popup(`LEVEL UP · ${lvl}`, true), 350);
+          root.classList.remove('lvlup');
+          void root.offsetWidth;
+          root.classList.add('lvlup');
+        }
+        render();
+      }),
+    );
+    root.querySelector('[data-q-reset]')!.addEventListener('click', () => {
+      qs.forEach((q) => q.setAttribute('aria-pressed', 'false'));
+      lvl = 7; xp = 35;
+      chron.hidden = true;
+      clearInterval(typing);
+      streak.textContent = '🔥 6-day streak';
+      render();
+    });
+  }
+</script>
+
+<style>
+  .mq-wrap { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 70px 24px 0; }
+  .mq { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; padding: 48px; border-radius: 28px; overflow: hidden;
+    background: radial-gradient(120% 90% at 0% 0%, rgba(245,158,11,.16), transparent 55%), radial-gradient(90% 90% at 100% 100%, rgba(225,29,72,.14), transparent 60%), #0B0A0E;
+    border: 1px solid rgba(251,191,36,.22); box-shadow: 0 40px 120px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05); }
+  .mq::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .35; background-image: radial-gradient(rgba(251,191,36,.6) 1px, transparent 1.5px); background-size: 26px 26px; mask-image: radial-gradient(70% 60% at 20% 30%, #000, transparent); -webkit-mask-image: radial-gradient(70% 60% at 20% 30%, #000, transparent); }
+  .mq-copy { position: relative; }
+  .mq-kicker { display: inline-flex; align-items: center; gap: 10px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: #FBBF24; }
+  .mq-dot { width: 8px; height: 8px; border-radius: 50%; background: #FBBF24; box-shadow: 0 0 0 4px rgba(251,191,36,.2); animation: mqpulse 2s ease-in-out infinite; }
+  @keyframes mqpulse { 50% { box-shadow: 0 0 0 9px rgba(251,191,36,0); } }
+  .mq-title { margin: 14px 0 6px; font: 400 clamp(46px, 6vw, 84px)/.95 'Instrument Serif', serif; color: #F5EFE3; }
+  .mq-title em { color: #FBBF24; }
+  .mq-sub { margin: 0 0 16px; font: italic 26px/1.2 'Instrument Serif', serif; color: #F0C987; }
+  .mq-text { margin: 0; max-width: 520px; color: rgba(237,234,245,.78); font-size: 16px; line-height: 1.6; }
+  .mq-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .mq-chips li { padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(251,191,36,.25); background: rgba(251,191,36,.06); font: 500 12px 'JetBrains Mono', monospace; color: #F3D9A4; }
+  .mq-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .mq-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 24px; border-radius: 14px; font-weight: 600; font-size: 15px; transition: transform .3s, box-shadow .3s, background .3s; }
+  .mq-btn.primary { background: linear-gradient(180deg, #FCD34D, #F59E0B); color: #1A1204 !important; box-shadow: 0 12px 34px rgba(245,158,11,.35), inset 0 1px 0 rgba(255,255,255,.5); }
+  .mq-btn.primary span:first-child { font-size: 18px; }
+  .mq-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(245,158,11,.5); }
+  .mq-btn.play { background: #000; border: 1px solid rgba(255,255,255,.22); color: #fff !important; }
+  .mq-btn.play:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.5); }
+  .mq-btn-2 { display: flex; flex-direction: column; line-height: 1.05; font-size: 17px; }
+  .mq-btn-2 small { font-size: 10px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+  .mq-note { margin: 14px 0 0; font: 12px 'JetBrains Mono', monospace; color: rgba(237,234,245,.5); }
+
+  .mq-demo { position: relative; padding: 18px; border-radius: 20px; background: linear-gradient(180deg, rgba(28,22,14,.92), rgba(14,11,9,.96)); border: 1px solid rgba(251,191,36,.25); box-shadow: 0 30px 80px rgba(0,0,0,.55); transform: rotate(1.2deg); transition: transform .5s; }
+  .mq-demo:hover { transform: rotate(0deg) translateY(-4px); }
+  .mq-demo.lvlup { animation: mqlvl .9s ease; }
+  @keyframes mqlvl { 30% { box-shadow: 0 0 0 3px #FBBF24, 0 0 80px rgba(251,191,36,.6); } }
+  .mq-demo-head { display: flex; justify-content: space-between; align-items: center; font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: rgba(243,217,164,.7); margin-bottom: 12px; }
+  .mq-reset { width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(251,191,36,.25); background: transparent; color: #F3D9A4; cursor: pointer; }
+  .mq-hero { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); }
+  .mq-ava { flex: none; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; font-size: 26px; background: radial-gradient(circle at 50% 35%, #4C1D95, #1E1033); border: 1px solid rgba(196,181,253,.4); }
+  .mq-hero-info { flex: 1; min-width: 0; }
+  .mq-hero-name { font: 600 15px Inter, sans-serif; color: #F5EFE3; margin-bottom: 7px; }
+  .mq-hero-name span { color: #FBBF24; }
+  .mq-bar { height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .mq-bar i { display: block; height: 100%; border-radius: inherit; transition: width .7s cubic-bezier(.2,.9,.3,1.2); }
+  .mq-bar.xp i { background: linear-gradient(90deg, #F59E0B, #FCD34D); box-shadow: 0 0 12px rgba(252,211,77,.6); }
+  .mq-bar.hp i { background: linear-gradient(90deg, #BE123C, #F43F5E); box-shadow: 0 0 12px rgba(244,63,94,.5); }
+  .mq-hero-meta { display: flex; justify-content: space-between; margin-top: 6px; font: 11px 'JetBrains Mono', monospace; color: rgba(237,234,245,.6); }
+  .mq-boss { margin-top: 12px; padding: 12px; border-radius: 14px; background: rgba(190,18,60,.08); border: 1px solid rgba(244,63,94,.25); transition: opacity .6s, filter .6s; }
+  .mq-boss.dead { opacity: .55; filter: grayscale(.6); }
+  .mq-boss-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: 13px; color: rgba(237,234,245,.8); }
+  .mq-boss-row b { color: #FDA4AF; font-weight: 600; }
+  .mq-boss-row span:last-child { font: 12px 'JetBrains Mono', monospace; color: #FDA4AF; }
+  .mq-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .mq-q { width: 100%; display: grid; grid-template-columns: 22px 1fr auto auto; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); color: #EDEAF5; font: 14px Inter, sans-serif; text-align: left; cursor: pointer; transition: background .25s, border-color .25s, transform .2s; }
+  .mq-q:hover { background: rgba(251,191,36,.07); border-color: rgba(251,191,36,.3); transform: translateX(3px); }
+  .mq-check { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid rgba(251,191,36,.55); display: grid; place-items: center; transition: background .25s; }
+  .mq-q[aria-pressed="true"] { cursor: default; transform: none; background: rgba(52,211,153,.06); border-color: rgba(52,211,153,.25); }
+  .mq-q[aria-pressed="true"] .mq-check { background: #34D399; border-color: #34D399; }
+  .mq-q[aria-pressed="true"] .mq-check::after { content: '✓'; color: #062016; font-size: 13px; font-weight: 700; }
+  .mq-q[aria-pressed="true"] .mq-qt { text-decoration: line-through; text-decoration-color: rgba(237,234,245,.4); color: rgba(237,234,245,.55); }
+  .mq-d { font: 10px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .08em; padding: 3px 7px; border-radius: 6px; }
+  .mq-d.easy { color: #6EE7B7; background: rgba(52,211,153,.1); }
+  .mq-d.hard { color: #FCD34D; background: rgba(251,191,36,.1); }
+  .mq-d.epic { color: #F0ABFC; background: rgba(217,70,239,.12); }
+  .mq-xp { font: 12px 'JetBrains Mono', monospace; color: #FBBF24; min-width: 52px; text-align: right; }
+  .mq-chron { margin-top: 12px; padding: 14px; border-radius: 14px; background: rgba(76,29,149,.14); border: 1px solid rgba(196,181,253,.3); }
+  .mq-chron-h { font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #C4B5FD; margin-bottom: 6px; }
+  .mq-chron p { margin: 0; min-height: 3em; font: italic 18px/1.4 'Instrument Serif', serif; color: #EDE9FE; }
+  .mq-chron-cta { display: inline-block; margin-top: 8px; font: 600 13px Inter, sans-serif; color: #FBBF24 !important; }
+  .mq-pop { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; }
+  .mq-pop span { grid-area: 1 / 1; font: 600 22px 'JetBrains Mono', monospace; color: #FCD34D; text-shadow: 0 0 18px rgba(252,211,77,.8); animation: mqfloat 1.5s ease-out forwards; }
+  .mq-pop span.big { font-size: 30px; color: #FFF7DD; }
+  @keyframes mqfloat { from { opacity: 0; transform: translateY(20px) scale(.9); } 20% { opacity: 1; transform: translateY(0) scale(1.05); } to { opacity: 0; transform: translateY(-60px) scale(1); } }
+  @media (max-width: 960px) {
+    .mq { grid-template-columns: 1fr; padding: 30px 22px; gap: 34px; }
+    .mq-demo { transform: none; }
+  }
+  @media (max-width: 520px) {
+    .mq-q { grid-template-columns: 22px 1fr auto; }
+    .mq-d { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mq *, .mq { animation: none !important; transition: none !important; } }
+</style>
