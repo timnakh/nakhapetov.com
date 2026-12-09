@@ -109,7 +109,8 @@ function updateAudio(t: number, dt: number) {
   audio.treble = (0.5 + 0.5 * noise(t * 2.3 + 5)) * energy;
   for (let i = 0; i < audio.bars.length; i++) {
     const f = i / audio.bars.length;
-    const target = energy * Math.max(0.05, (1 - f) * 0.7 * kick + 0.35 * (0.5 + 0.5 * noise(t * (1.5 + f * 4) + i * 1.7)) * (1 - f * 0.4));
+    const wob = 0.5 + 0.5 * noise(t * (1.8 + f * 5) + i * 1.7);
+    const target = energy * Math.min(1, Math.max(0.08, (1 - f * 0.8) * 0.75 * kick + 0.75 * wob * wob * (1 - f * 0.35) + 0.12));
     audio.bars[i] += (target - audio.bars[i]) * Math.min(1, dt * (target > audio.bars[i] ? 20 : 5));
   }
 }
@@ -288,8 +289,9 @@ function fmt(s: number) {
 }
 
 function setTitle(t: string) {
-  const text = `*** ${t || 'LoFi Lich'} *** LOFI LICH RADIO `;
-  titleEl.innerHTML = `<span>${text.replace(/</g, '&lt;')}</span><span>${text.replace(/</g, '&lt;')}</span>`;
+  const text = `${t || 'LoFi Lich'}   ***   LOFI LICH RADIO   ***   `;
+  const safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  titleEl.innerHTML = `<span>${safe}</span><span>${safe}</span>`;
 }
 
 async function boot() {
