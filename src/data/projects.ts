@@ -75,7 +75,7 @@ export const socialLinks: SocialLink[] = [
   { label: 'X', href: 'https://x.com/timnakhapet', external: true },
   { label: 'Threads', href: 'https://www.threads.com/@timnakhapet', external: true },
   { label: 'Bluesky', href: 'https://bsky.app/profile/timnakhapet.bsky.social', external: true },
-  { label: 'Indie Hackers', href: 'https://www.indiehackers.com/timnakhapet', external: true },
+  { label: 'Indie Hackers', href: 'https://www.indiehackers.com/product/life-journey-rpg', external: true },
   { label: 'Medium', href: 'https://tim-nakhapetov.medium.com/', external: true },
   { label: 'Reddit', href: 'https://www.reddit.com/user/LJ-RPG/', external: true },
   { label: 'Newsletter', href: '/newsletter' },
