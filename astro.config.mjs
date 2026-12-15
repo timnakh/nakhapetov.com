@@ -10,7 +10,8 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/playbook/early-access') &&
         !page.includes('/playbook/chapter-1') &&
-        !page.includes('/__protected'),
+        !page.includes('/__protected') &&
+        !page.includes('/pb/'),
     }),
   ],
   compressHTML: true,
