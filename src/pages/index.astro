@@ -60,6 +60,9 @@ const contactLinks = [
   { label: 'Newsletter', href: '/newsletter', external: false },
 ];
 
+const reliquaryJsonLd = {"@context":"https://schema.org","@type":"VideoGame","name":"Reliquary: Cozy Merge","description":"A small pixel art merge game about a ghost, a cat and the last sun.","genre":"Puzzle","gamePlatform":"Android","operatingSystem":"Android 7.0+","applicationCategory":"GameApplication","author":{"@type":"Organization","name":"Faceless Station"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://play.google.com/store/apps/details?id=com.facelessstation.reliquary"};
+const reliquaryPlay = 'https://play.google.com/store/apps/details?id=com.facelessstation.reliquary&referrer=utm_source%3Dnakhapetov.com%26utm_medium%3Dbuilds';
+const reliquaryTrailer = 'https://www.youtube.com/watch?v=9DNquJDzGhM';
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -75,7 +78,7 @@ const personJsonLd = {
   description="Dealmaker by day, builder after hours, storyteller always. Partnerships for investor events, solo apps built with AI, two free books and a dark synthwave channel."
   canonicalPath="/"
   ogImage="/og-hub-v2.jpg"
-  jsonLd={personJsonLd}
+  jsonLd={[personJsonLd, reliquaryJsonLd]}
 >
 <div id="hub" style="position: relative; min-height: 100vh; background: #07070B; color: #EDEAF5; font-family: Inter, system-ui, sans-serif; overflow: clip">
 
@@ -279,6 +282,30 @@ const personJsonLd = {
 </div>
 </a>
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<article class="rq lift" aria-labelledby="rq-title">
+<div class="rq-banner"><img src="/img/reliquary/reliquary-banner-1024x500.webp" alt="Reliquary: Cozy Merge, a pixel art merge game" width="1024" height="500" loading="lazy" decoding="async" /></div>
+<div class="rq-body">
+<div class="rq-kicker"><span class="rq-dot" aria-hidden="true"></span>New · Android game</div>
+<div class="rq-head">
+<img class="rq-icon" src="/img/reliquary/reliquary-icon-128.png" alt="" width="56" height="56" loading="lazy" />
+<div><h3 id="rq-title" class="rq-title">Reliquary: <span>Cozy Merge</span></h3><div class="rq-studio">by Faceless Station</div></div>
+</div>
+<div class="rq-mid">
+<p class="rq-text">The world burned down. Somebody still has to work nights. A small pixel art merge game about a ghost, a cat and the last sun: drop relics, two of a kind fuse into one, and the story comes between the rounds.</p>
+<div class="rq-shots">
+<img src="/img/reliquary/reliquary-screen-1.webp" alt="Gameplay of Reliquary" width="540" height="960" loading="lazy" decoding="async" />
+<img src="/img/reliquary/reliquary-screen-2.webp" alt="Gameplay of Reliquary" width="540" height="960" loading="lazy" decoding="async" />
+</div>
+</div>
+<ul class="rq-tags"><li>Free</li><li>No ads</li><li>Works offline</li><li>10 languages</li></ul>
+<div class="rq-btns">
+<a class="rq-btn rq-primary" href={reliquaryPlay} target="_blank" rel="noopener">Get it on Google Play <span aria-hidden="true">↗</span></a>
+<a class="rq-btn rq-ghost" href={reliquaryTrailer} target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Watch the trailer</a>
+</div>
+</div>
+</article>
+</div>
+<div class="rq-row2">
 <a href="/playbook" class="lift" style="display: flex; border-radius: 18px; background: #EDEAF5; color: #07070B; border: 1px solid #EDEAF5; overflow: hidden">
 <span style="flex: 0 0 52px; border-right: 2px dashed rgba(7,7,11,.3); display: flex; align-items: center; justify-content: center; background: #C4B5FD"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .2em; color: #07070B">ADMIT ONE · FREE</span></span>
 <span style="flex: 1; padding: 24px 22px; display: flex; flex-direction: column; gap: 12px">
@@ -523,6 +550,37 @@ const personJsonLd = {
 .rv{opacity:0;translate:0 36px;filter:blur(6px);transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1),filter .9s ease,transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s}
 .rv.in{opacity:1;translate:0 0;filter:none}
 .magnet{transition:translate .25s cubic-bezier(.2,.7,.2,1)}
+
+/* Reliquary card */
+.rq{flex:1;display:flex;flex-direction:column;border-radius:24px;border:1px solid rgba(252,211,77,.28);background:rgba(18,13,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;color:#EFE2C6}
+.rq-banner{background:#120d1a;line-height:0;border-bottom:1px solid rgba(252,211,77,.18)}
+.rq-banner img{display:block;width:100%;height:auto;aspect-ratio:1024/500;object-fit:cover}
+.rq img{image-rendering:auto}
+.rq-icon{image-rendering:pixelated!important}
+.rq-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.rq-kicker{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#FCD34D}
+.rq-dot{width:7px;height:7px;border-radius:50%;background:#FCD34D;box-shadow:0 0 10px #FCD34D}
+.rq-head{display:flex;align-items:center;gap:14px}
+.rq-icon{width:56px;height:56px;border-radius:12px;flex:0 0 auto;border:1px solid rgba(252,211,77,.3)}
+.rq-title{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1.02;color:#EDEAF5}
+.rq-title span{font-style:italic;color:#FCD34D}
+.rq-studio{margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#A9A5B8}
+.rq-mid{display:flex;gap:14px;align-items:flex-start}
+.rq-text{margin:0;flex:1;font-size:15px;line-height:1.6;color:#D8CDB4}
+.rq-shots{flex:0 0 auto;display:flex;gap:6px}
+.rq-shots img{width:58px;height:auto;aspect-ratio:540/960;border-radius:6px;border:1px solid rgba(255,255,255,.12);image-rendering:auto}
+.rq-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rq-tags li{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#E7DDC6}
+.rq-btns{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:10px}
+.rq-btn{box-sizing:border-box;max-width:100%;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none}
+.rq .rq-primary{background:#FCD34D;color:#120d1a!important}
+.rq .rq-primary:hover{background:#FDE68A}
+.rq .rq-ghost{border:1px solid rgba(255,255,255,.22);color:#EDEAF5}
+.rq .rq-ghost:hover{border-color:#FCD34D;color:#FCD34D}
+.rq-btn:focus-visible{outline:2px solid #FCD34D;outline-offset:3px}
+.rq-row2{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:20px}
+.rq-row2>a{flex:1 1 300px;min-width:0}
+@media (max-width:560px){.rq-btns{flex-direction:column}.rq-btn{width:100%;min-height:48px}.rq-mid{flex-direction:column}.rq-shots img{width:calc((100vw - 120px)/4)}}
 </style>
 
 <script src="../scripts/hub.ts"></script>
