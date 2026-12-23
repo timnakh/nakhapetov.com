@@ -61,6 +61,9 @@ const contactLinks = [
 ];
 
 const reliquaryJsonLd = {"@context":"https://schema.org","@type":"VideoGame","name":"Reliquary: Cozy Merge","description":"A small pixel art merge game about a ghost, a cat and the last sun.","genre":"Puzzle","gamePlatform":"Android","operatingSystem":"Android 7.0+","applicationCategory":"GameApplication","author":{"@type":"Organization","name":"Faceless Station"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://play.google.com/store/apps/details?id=com.facelessstation.reliquary"};
+const quietHouseJsonLd = {"@context":"https://schema.org","@type":"VideoGame","name":"The Quiet House: Hexa Sort","description":"A cozy hexa sort puzzle with a story. Sort stacks of colored glass, build stained-glass windows and bring a grumpy old house back to life, room by room.","genre":"Puzzle","gamePlatform":"Android","applicationCategory":"GameApplication","author":{"@type":"Organization","name":"Faceless Station"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://play.google.com/store/apps/details?id=com.facelessstation.quiethouse"};
+const quietHousePlay = 'https://play.google.com/store/apps/details?id=com.facelessstation.quiethouse&referrer=utm_source%3Dnakhapetov.com%26utm_medium%3Dbuilds';
+const quietHouseTrailer = 'https://youtu.be/Lurevi1Q3Ew';
 const reliquaryPlay = 'https://play.google.com/store/apps/details?id=com.facelessstation.reliquary&referrer=utm_source%3Dnakhapetov.com%26utm_medium%3Dbuilds';
 const reliquaryTrailer = 'https://www.youtube.com/watch?v=9DNquJDzGhM';
 const personJsonLd = {
@@ -78,7 +81,7 @@ const personJsonLd = {
   description="Dealmaker by day, builder after hours, storyteller always. Partnerships for investor events, solo apps built with AI, two free books and a dark synthwave channel."
   canonicalPath="/"
   ogImage="/og-hub-v2.jpg"
-  jsonLd={[personJsonLd, reliquaryJsonLd]}
+  jsonLd={[personJsonLd, reliquaryJsonLd, quietHouseJsonLd]}
 >
 <div id="hub" style="position: relative; min-height: 100vh; background: #07070B; color: #EDEAF5; font-family: Inter, system-ui, sans-serif; overflow: clip">
 
@@ -301,6 +304,30 @@ const personJsonLd = {
 <div class="rq-btns">
 <a class="rq-btn rq-primary" href={reliquaryPlay} target="_blank" rel="noopener">Get it on Google Play <span aria-hidden="true">↗</span></a>
 <a class="rq-btn rq-ghost" href={reliquaryTrailer} target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Watch the trailer</a>
+</div>
+</div>
+</article>
+</div>
+<div class="rq-row1b">
+<article class="rq rq-wide qh lift" aria-labelledby="qh-title">
+<div class="rq-banner"><img src="/img/quiet-house/quiet-house-banner-1024x500.webp" alt="The Quiet House: Hexa Sort, a cozy stained-glass puzzle game" width="1024" height="500" loading="lazy" decoding="async" /></div>
+<div class="rq-body">
+<div class="rq-kicker"><span class="rq-dot" aria-hidden="true"></span>New · Android game</div>
+<div class="rq-head">
+<img class="rq-icon" src="/img/quiet-house/quiet-house-icon-128.png" alt="" width="56" height="56" loading="lazy" />
+<div><h3 id="qh-title" class="rq-title">The Quiet House: <span>Hexa Sort</span></h3><div class="rq-studio">by Faceless Station</div></div>
+</div>
+<div class="rq-mid">
+<p class="rq-text">A cozy hexa sort puzzle with a story. Sort stacks of colored glass, build stained-glass windows and bring a grumpy old house back to life, room by room.</p>
+<div class="rq-shots">
+<img src="/img/quiet-house/quiet-house-screen-1.webp" alt="Gameplay of The Quiet House" width="270" height="480" loading="lazy" decoding="async" />
+<img src="/img/quiet-house/quiet-house-screen-2.webp" alt="A restored room in The Quiet House" width="270" height="480" loading="lazy" decoding="async" />
+</div>
+</div>
+<ul class="rq-tags"><li>Free</li><li>No ads</li><li>Works offline</li><li>10 languages</li></ul>
+<div class="rq-btns">
+<a class="rq-btn rq-primary" href={quietHousePlay} target="_blank" rel="noopener">Get it on Google Play <span aria-hidden="true">↗</span></a>
+<a class="rq-btn rq-ghost" href={quietHouseTrailer} target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Watch the trailer</a>
 </div>
 </div>
 </article>
@@ -581,6 +608,11 @@ const personJsonLd = {
 .rq-row2{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:20px}
 .rq-row2>a{flex:1 1 300px;min-width:0}
 @media (max-width:560px){.rq-btns{flex-direction:column}.rq-btn{width:100%;min-height:48px}.rq-mid{flex-direction:column}.rq-shots img{width:calc((100vw - 120px)/4)}}
+
+.rq-row1b{flex:1 1 100%;display:flex;min-width:0}
+.rq-wide{flex:1}
+.qh .rq-icon{image-rendering:auto!important}
+@media (min-width:1180px){.rq-wide{flex-direction:row}.rq-wide .rq-banner{flex:0 0 50%;border-bottom:0;border-right:1px solid rgba(252,211,77,.18)}.rq-wide .rq-banner img{height:100%;aspect-ratio:auto;min-height:100%;object-position:100% 50%}.rq-wide .rq-shots img{width:72px}}
 </style>
 
 <script src="../scripts/hub.ts"></script>
