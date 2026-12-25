@@ -1,0 +1,201 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+import { crochet } from '../data/crochet';
+
+const cats = [
+  { id: 'all', label: 'All' },
+  { id: 'wear', label: 'Wear' },
+  { id: 'bags', label: 'Bags & cases' },
+  { id: 'home', label: 'Home' },
+  { id: 'small', label: 'Small things' },
+];
+const count = (c: string) => (c === 'all' ? crochet.length : crochet.filter((p) => p.cat === c).length);
+---
+
+<HubLayout
+  title="Crochet · nakhapetov.com"
+  description="A year of crochet: hoods, hats, bags, slippers and a few small strange things. Made by hand, photographed on an old oak table."
+  canonicalPath="/crochet"
+  ogImage="/og-crochet.jpg"
+>
+  <a class="back" href="/">← nakhapetov.com</a>
+
+  <svg class="thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path id="thread" pathLength="1" d="M60 0 C 10 120, 95 220, 45 340 S 8 560, 70 660 S 20 860, 55 1000" />
+  </svg>
+
+  <header class="cr-head">
+    <p class="cr-kicker">24A ▸ hobby · 2026</p>
+    <h1>Hooked<em>.</em></h1>
+    <p class="cr-lead">A year of crochet. Hoods, hats, bags, slippers and a few small strange things. Each one took longer than planned.</p>
+    <p class="cr-count"><span id="cr-n">{crochet.length}</span> pieces · one hook · too much yarn</p>
+  </header>
+
+  <nav class="cr-filters" aria-label="Filter pieces">
+    {cats.map((c, i) => (
+      <button type="button" class={i === 0 ? 'chip on' : 'chip'} data-cat={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+        {c.label}<span>{count(c.id)}</span>
+      </button>
+    ))}
+  </nav>
+
+  <main class="cr-grid" id="grid">
+    {crochet.map((p, i) => (
+      <figure class="piece" data-cat={p.cat} data-i={i} style={`--d:${(i % 6) * 60}ms`}>
+        <button type="button" class="piece-btn" aria-label={`Open ${p.title}`}>
+          <img src={`/img/crochet/${p.id}-s.webp`} alt={`${p.title}, crocheted by hand`} width="480" height="640" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+          <span class="glare" aria-hidden="true"></span>
+        </button>
+        <figcaption><span class="no">{String(i + 1).padStart(2, '0')}</span>{p.title}</figcaption>
+      </figure>
+    ))}
+  </main>
+
+  <p class="cr-foot">Not for sale (yet). If one of these makes you want your own, <a href="mailto:hello@nakhapetov.com">write me</a>.</p>
+
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Piece viewer">
+    <button type="button" class="lb-x" data-lb="close" aria-label="Close">×</button>
+    <button type="button" class="lb-nav prev" data-lb="prev" aria-label="Previous">‹</button>
+    <figure class="lb-fig">
+      <img id="lb-img" alt="" width="900" height="1200" />
+      <figcaption><span id="lb-no"></span><span id="lb-title"></span></figcaption>
+    </figure>
+    <button type="button" class="lb-nav next" data-lb="next" aria-label="Next">›</button>
+  </div>
+
+  <script type="application/json" id="cr-data" set:html={JSON.stringify(crochet)} />
+</HubLayout>
+
+<style is:global>
+  .hub-body { background: radial-gradient(1200px 700px at 15% -10%, rgba(245,158,11,.10), transparent 60%), #07070B; min-height: 100vh; }
+  .back { position: fixed; top: 18px; left: 18px; z-index: 30; font: 500 13px 'JetBrains Mono', monospace; color: #A9A5B8; padding: 10px 14px; border-radius: 10px; background: rgba(7,7,11,.7); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(8px); }
+  .back:hover { color: #FCD34D; }
+  .thread { position: fixed; right: 3vw; top: 0; width: 70px; height: 100vh; z-index: 0; pointer-events: none; opacity: .55; }
+  .thread path { fill: none; stroke: #F59E0B; stroke-width: 1.6; stroke-linecap: round; }
+  .cr-head { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 120px 24px 28px; }
+  .cr-kicker { margin: 0 0 14px; font: 500 12px 'JetBrains Mono', monospace; color: #F59E0B; letter-spacing: .08em; }
+  .cr-head h1 { margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; font-size: clamp(84px, 14vw, 210px); line-height: .85; letter-spacing: -.03em; }
+  .cr-head h1 em { color: #FCD34D; }
+  .cr-lead { max-width: 560px; margin: 26px 0 0; font-size: 18px; line-height: 1.6; color: #A9A5B8; }
+  .cr-count { margin: 14px 0 0; font: 400 13px 'JetBrains Mono', monospace; color: #6E6A7C; }
+  .cr-filters { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px; flex-wrap: wrap; max-width: 1240px; margin: 0 auto; padding: 14px 24px; background: linear-gradient(#07070B 70%, rgba(7,7,11,0)); }
+  .chip { min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.03); color: #EDEAF5; font: 500 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .2s, border-color .2s, color .2s; }
+  .chip span { font: 400 11px 'JetBrains Mono', monospace; color: #6E6A7C; }
+  .chip:hover { border-color: rgba(252,211,77,.5); }
+  .chip.on { background: #FCD34D; border-color: #FCD34D; color: #120d1a; }
+  .chip.on span { color: #5b4a1a; }
+  .cr-grid { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 18px 24px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; perspective: 1100px; }
+  .piece { margin: 0; opacity: 0; transform: translateY(26px); transition: opacity .6s var(--d), transform .6s var(--d); }
+  .piece.in { opacity: 1; transform: none; }
+  .piece.out { display: none; }
+  .piece-btn { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: zoom-in; background: #120E08; transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .piece-btn img { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; transition: transform .5s; }
+  .piece-btn:hover img { transform: scale(1.04); }
+  .glare { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--gx,30%) var(--gy,20%), rgba(255,200,120,.28), rgba(255,170,80,.06) 35%, transparent 60%); opacity: 0; transition: opacity .3s; mix-blend-mode: soft-light; }
+  .piece-btn:hover .glare, .piece-btn:focus-visible .glare { opacity: 1; }
+  .piece figcaption { display: flex; gap: 10px; align-items: baseline; margin-top: 10px; font-family: 'Instrument Serif', serif; font-size: 22px; font-style: italic; }
+  .piece .no { font: 400 11px 'JetBrains Mono', monospace; color: #F59E0B; font-style: normal; }
+  .cr-foot { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 20px 24px 90px; color: #A9A5B8; font-size: 16px; }
+  .cr-foot a { color: #FCD34D; border-bottom: 1px solid rgba(252,211,77,.5); }
+  .lb { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px; background: rgba(5,4,3,.94); backdrop-filter: blur(6px); }
+  .lb-fig { margin: 0; max-width: min(86vw, 640px); text-align: center; }
+  .lb-fig img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; margin: 0 auto; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.6); transition: opacity .2s; }
+  .lb-fig figcaption { margin-top: 14px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 26px; display: flex; gap: 12px; justify-content: center; align-items: baseline; }
+  #lb-no { font: 400 12px 'JetBrains Mono', monospace; color: #F59E0B; font-style: normal; }
+  .lb-x, .lb-nav { min-width: 48px; min-height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #EDEAF5; font-size: 28px; line-height: 1; cursor: pointer; }
+  .lb-x { position: absolute; top: 16px; right: 16px; }
+  .lb-x:hover, .lb-nav:hover { border-color: #FCD34D; color: #FCD34D; }
+  @media (max-width: 640px) {
+    .lb-nav { position: absolute; bottom: 22px; }
+    .lb-nav.prev { left: calc(50% - 64px); } .lb-nav.next { right: calc(50% - 64px); }
+    .cr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 12px 16px 30px; }
+    .piece figcaption { font-size: 18px; }
+    .thread { opacity: .3; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .piece { opacity: 1; transform: none; transition: none; }
+    .piece-btn, .piece-btn img { transition: none; }
+  }
+</style>
+
+<script>
+  const data = JSON.parse(document.getElementById('cr-data')!.textContent || '[]') as { id: string; title: string; cat: string }[];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const pieces = [...document.querySelectorAll<HTMLElement>('.piece')];
+
+  // reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  pieces.forEach((p) => io.observe(p));
+
+  // tilt + candle glare
+  if (fine && !reduce) {
+    pieces.forEach((p) => {
+      const b = p.querySelector<HTMLElement>('.piece-btn')!;
+      b.addEventListener('pointermove', (ev) => {
+        const r = b.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        b.style.transform = `rotateY(${(x - .5) * 14}deg) rotateX(${(.5 - y) * 12}deg) translateZ(8px)`;
+        b.style.boxShadow = `${(.5 - x) * 30}px ${(.5 - y) * 30 + 18}px 40px rgba(0,0,0,.55)`;
+        b.style.setProperty('--gx', `${x * 100}%`); b.style.setProperty('--gy', `${y * 100}%`);
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; b.style.boxShadow = ''; });
+    });
+  }
+
+  // filters
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  let visible = pieces.map((_, i) => i);
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const cat = c.dataset.cat!;
+    chips.forEach((x) => { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
+    visible = [];
+    pieces.forEach((p, i) => {
+      const show = cat === 'all' || p.dataset.cat === cat;
+      p.classList.toggle('out', !show);
+      if (show) { visible.push(i); p.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('in'))); }
+    });
+    document.getElementById('cr-n')!.textContent = String(visible.length);
+  }));
+
+  // lightbox
+  const lb = document.getElementById('lb')!;
+  const img = document.getElementById('lb-img') as HTMLImageElement;
+  let cur = 0, lastFocus: HTMLElement | null = null;
+  const show = (i: number) => {
+    cur = i; const d = data[i];
+    img.style.opacity = '0';
+    img.onload = () => { img.style.opacity = '1'; };
+    img.src = `/img/crochet/${d.id}.webp`; img.alt = `${d.title}, crocheted by hand`;
+    document.getElementById('lb-no')!.textContent = String(i + 1).padStart(2, '0');
+    document.getElementById('lb-title')!.textContent = d.title;
+    [-1, 1].forEach((k) => { const n = visible[(visible.indexOf(i) + k + visible.length) % visible.length]; new Image().src = `/img/crochet/${data[n].id}.webp`; });
+  };
+  const step = (k: number) => { const pos = visible.indexOf(cur); show(visible[(pos + k + visible.length) % visible.length]); };
+  const open = (i: number) => { lastFocus = document.activeElement as HTMLElement; lb.hidden = false; document.body.style.overflow = 'hidden'; show(i); lb.querySelector<HTMLElement>('.lb-x')!.focus(); };
+  const close = () => { lb.hidden = true; document.body.style.overflow = ''; lastFocus?.focus(); };
+  pieces.forEach((p, i) => p.querySelector('.piece-btn')!.addEventListener('click', () => open(i)));
+  lb.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLElement>('[data-lb]')?.dataset.lb;
+    if (a === 'close') close(); else if (a === 'prev') step(-1); else if (a === 'next') step(1);
+    else if (e.target === lb) close();
+  });
+  addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
+  });
+  let sx = 0;
+  lb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
+
+  // thread draws with scroll
+  const path = document.getElementById('thread') as unknown as SVGPathElement;
+  const len = 1;
+  path.style.strokeDasharray = `${len}`;
+  const draw = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const k = reduce ? 1 : Math.min(1, .12 + (max > 0 ? scrollY / max : 1) * .88);
+    path.style.strokeDashoffset = `${len * (1 - k)}`;
+  };
+  draw(); addEventListener('scroll', draw, { passive: true });
+</script>
