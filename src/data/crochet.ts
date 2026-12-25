@@ -1,5 +1,40 @@
 export const crochet = [
  {
+  "id": "model_41",
+  "title": "Green hood, worn",
+  "cat": "worn"
+ },
+ {
+  "id": "model_51",
+  "title": "Hooded cape, back",
+  "cat": "worn"
+ },
+ {
+  "id": "model_22",
+  "title": "Hooded cape & rust hood",
+  "cat": "worn"
+ },
+ {
+  "id": "model_13",
+  "title": "Eared hood, worn",
+  "cat": "worn"
+ },
+ {
+  "id": "model_02",
+  "title": "Wizard hat, worn",
+  "cat": "worn"
+ },
+ {
+  "id": "model_01",
+  "title": "Pompom beanie, worn",
+  "cat": "worn"
+ },
+ {
+  "id": "model_32",
+  "title": "Navy balaclava, worn",
+  "cat": "worn"
+ },
+ {
   "id": "00",
   "title": "Hooded cardigan",
   "cat": "wear"
@@ -37,16 +72,6 @@ export const crochet = [
  {
   "id": "34",
   "title": "Fingerless mitts",
-  "cat": "wear"
- },
- {
-  "id": "11",
-  "title": "Green hood",
-  "cat": "wear"
- },
- {
-  "id": "17",
-  "title": "Hooded cape",
   "cat": "wear"
  },
  {
