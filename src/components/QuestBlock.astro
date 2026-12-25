@@ -163,7 +163,8 @@ const quests = [
   @keyframes mqpulse { 50% { box-shadow: 0 0 0 9px rgba(251,191,36,0); } }
   .mq-title { margin: 14px 0 6px; font: 400 clamp(46px, 6vw, 84px)/.95 'Instrument Serif', serif; color: #F5EFE3; }
   .mq-title em { color: #FBBF24; }
-  .mq-sub { margin: 0 0 16px; font: italic 26px/1.2 'Instrument Serif', serif; color: #F0C987; }
+  .mq-sub { margin: 0 0 16px; font: italic 26px/1.2 'Instrument Serif', serif; color: #F0C987; overflow-wrap: break-word; }
+  .mq-copy { min-width: 0; }
   .mq-text { margin: 0; max-width: 520px; color: rgba(237,234,245,.78); font-size: 16px; line-height: 1.6; }
   .mq-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
   .mq-chips li { padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(251,191,36,.25); background: rgba(251,191,36,.06); font: 500 12px 'JetBrains Mono', monospace; color: #F3D9A4; }
@@ -221,12 +222,14 @@ const quests = [
   .mq-pop span.big { font-size: 30px; color: #FFF7DD; }
   @keyframes mqfloat { from { opacity: 0; transform: translateY(20px) scale(.9); } 20% { opacity: 1; transform: translateY(0) scale(1.05); } to { opacity: 0; transform: translateY(-60px) scale(1); } }
   @media (max-width: 960px) {
-    .mq { grid-template-columns: 1fr; padding: 30px 22px; gap: 34px; }
+    .mq { grid-template-columns: minmax(0, 1fr); padding: 30px 20px; gap: 34px; }
     .mq-demo { transform: none; }
   }
   @media (max-width: 520px) {
     .mq-q { grid-template-columns: 22px 1fr auto; }
     .mq-d { display: none; }
+    .mq-kicker { flex-wrap: wrap; letter-spacing: .1em; }
+    .mq-sub { font-size: 22px; }
   }
   @media (prefers-reduced-motion: reduce) { .mq *, .mq { animation: none !important; transition: none !important; } }
 </style>

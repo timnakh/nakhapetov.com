@@ -173,7 +173,7 @@ const personJsonLd = {
 
 <!-- STATS -->
 <section style="position: relative; z-index: 1">
-<div style="max-width: 1240px; margin: 0 auto; padding: 90px 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 90px 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px">
 {stats.map((s) => (
 
 <button type="button" class="flip" data-flip aria-label={`${s.label}: ${s.backTitle}`} style="height: 250px; padding: 0; border: 0; background: transparent; color: #EDEAF5; cursor: pointer; text-align: left; font-family: Inter, sans-serif">
@@ -181,7 +181,7 @@ const personJsonLd = {
 <div style="position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 26px; border: 1px solid rgba(255,255,255,.1); background: rgba(12,12,18,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); overflow: hidden">
 <svg aria-hidden="true" viewBox="0 0 120 120" style="position: absolute; right: -26px; top: -26px; width: 150px; height: 150px; transform: rotate(-90deg)"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="6"></circle><circle cx="60" cy="60" r="50" fill="none" stroke={s.tint} stroke-width="6" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" data-ring={s.ring}></circle></svg>
 <div style="position: absolute; left: 26px; bottom: 24px; right: 26px">
-<div style={`font-family: Syne, sans-serif; font-weight: 800; font-size: 76px; line-height: .9; letter-spacing: -.03em; color: ${s.tint}`} data-count={s.to} data-dec={s.dec} data-suf={s.suf}>0</div>
+<div style={`font-family: Syne, sans-serif; font-weight: 800; font-size: 76px; line-height: .9; letter-spacing: -.03em; color: ${s.tint}`} class="flip-n" data-count={s.to} data-dec={s.dec} data-suf={s.suf}>0</div>
 <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 15px; color: #C9C5D6">{s.label}</span><span aria-hidden="true" style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #8F8AA3">↻</span></div>
 </div>
 </div>
@@ -212,10 +212,10 @@ const personJsonLd = {
 
 <div style="margin-top: 56px; padding: 40px 32px 32px; border-radius: 28px; border: 1px solid rgba(255,255,255,.08); background: rgba(12,12,18,.5); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px)">
 <div style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 28px; line-height: 1">The loop I run every week</div>
-<div style="position: relative; margin: 34px 12px 0">
-<div aria-hidden="true" style="position: absolute; top: 15px; left: 0; right: 0; height: 1px; border-top: 1px dashed rgba(196,181,253,.45)"></div>
-<div aria-hidden="true" style="position: absolute; top: 9px; left: 0; right: 0; height: 14px"><span style="position: absolute; top: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 18px #5EEAD4, 0 0 40px rgba(94,234,212,.8); animation: travel 4.5s cubic-bezier(.6,0,.4,1) infinite"></span></div>
-<div style="position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<div class="loop" style="position: relative; margin: 34px 12px 0">
+<div aria-hidden="true" class="loop-line" style="position: absolute; top: 15px; left: 0; right: 0; height: 1px; border-top: 1px dashed rgba(196,181,253,.45)"></div>
+<div aria-hidden="true" class="loop-dot" style="position: absolute; top: 9px; left: 0; right: 0; height: 14px"><span style="position: absolute; top: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 18px #5EEAD4, 0 0 40px rgba(94,234,212,.8); animation: travel 4.5s cubic-bezier(.6,0,.4,1) infinite"></span></div>
+<div class="loop-steps" style="position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid #C4B5FD; background: #07070B; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C4B5FD">1</span><span style="font-size: 15px; font-weight: 600">Cold lead</span><span style="font-size: 13px; line-height: 1.4; color: #8F8AA3">vetted for fit and geography</span></div>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid #C4B5FD; background: #07070B; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C4B5FD">2</span><span style="font-size: 15px; font-weight: 600">First call</span><span style="font-size: 13px; line-height: 1.4; color: #8F8AA3">what they need, not what we sell</span></div>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid #C4B5FD; background: #07070B; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C4B5FD">3</span><span style="font-size: 15px; font-weight: 600">Terms</span><span style="font-size: 13px; line-height: 1.4; color: #8F8AA3">exact dates, exact deliverables</span></div>
@@ -366,7 +366,7 @@ const personJsonLd = {
 </div>
 <p style="margin: 22px 0 0; max-width: 600px; font-size: 18px; line-height: 1.6; color: #A9A5B8">Two books, free. Read them right here in the reading room, or take a typeset PDF with you. New chapters land on my blog, <a href="https://tim-nakhapetov.medium.com" style="color: #F0ABFC; border-bottom: 1px solid rgba(240,171,252,.4)">Cozy Dark Lair</a>.</p>
 
-<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 48px">
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px">
 <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap">
 <div style="perspective: 900px; flex: 0 0 auto; padding: 0 22px">
 <div class="book" style="position: relative; width: 180px; height: 262px; transform-style: preserve-3d; transform: rotateY(-32deg)">
@@ -484,7 +484,7 @@ const personJsonLd = {
 <!-- CONTACT -->
 <section id="contact" style="position: relative; z-index: 1">
 <div style="max-width: 1240px; margin: 0 auto; padding: 130px 24px 56px">
-<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; font-size: clamp(90px, 15vw, 230px); line-height: .85; letter-spacing: -.03em"><span class="lt">L</span><span class="lt">e</span><span class="lt">t</span><span class="lt">'</span><span class="lt">s</span> <span class="lt" style="color: #C4B5FD">t</span><span class="lt" style="color: #C4B5FD">a</span><span class="lt" style="color: #C4B5FD">l</span><span class="lt" style="color: #C4B5FD">k</span><span class="lt" style="color: #5EEAD4">.</span></h2>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; font-size: clamp(90px, 15vw, 230px); line-height: .85; letter-spacing: -.03em"><span style="white-space: nowrap"><span class="lt">L</span><span class="lt">e</span><span class="lt">t</span><span class="lt">'</span><span class="lt">s</span></span> <span style="white-space: nowrap"><span class="lt" style="color: #C4B5FD">t</span><span class="lt" style="color: #C4B5FD">a</span><span class="lt" style="color: #C4B5FD">l</span><span class="lt" style="color: #C4B5FD">k</span><span class="lt" style="color: #5EEAD4">.</span></span></h2>
 <div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 520px; min-width: 0">
 <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #A9A5B8">A partnership, a product idea, or a good story. I answer all three, usually faster than you expect.</p>
@@ -563,16 +563,18 @@ const personJsonLd = {
 .lich-track .side{grid-row:span 2;font:500 12px 'JetBrains Mono',monospace;color:#8F8AA3}.lich-track.on .side{color:#C4B5FD}
 .lich-track .name{font-size:17px}.lich-track .meta{font:400 12px 'JetBrains Mono',monospace;color:#8F8AA3}
 .lich-eq{margin-top:22px;display:flex;align-items:flex-end;gap:4px;height:36px}.lich-eq .bar{width:5px;height:36px}
-.proof{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.proof{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .proof-item{padding:20px;border-radius:18px;border:1px solid rgba(196,181,253,.22);background:rgba(196,181,253,.05);display:flex;flex-direction:column;gap:8px;transition:transform .4s,border-color .4s}
 .proof-item:hover{transform:translateY(-4px);border-color:rgba(196,181,253,.6)}
-.proof-n{font:800 34px/1 Syne,sans-serif;color:#C4B5FD}.proof-l{font-size:13px;line-height:1.4;color:#A9A5B8}
+.proof-n{font:800 34px/1 Syne,sans-serif;color:#C4B5FD;white-space:nowrap}.proof-l{font-size:13px;line-height:1.4;color:#A9A5B8}
 .trail{position:relative;margin-top:34px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding-top:22px}
 .trail::before{content:'';position:absolute;left:6px;right:6px;top:6px;height:1px;background:linear-gradient(90deg,rgba(196,181,253,.15),#C4B5FD)}
 .trail-step{position:relative;display:flex;flex-direction:column;gap:4px}
 .trail-step .dot{position:absolute;top:-22px;left:0;width:13px;height:13px;border-radius:50%;background:#07070B;border:1px solid #C4B5FD}
 .trail-step.now .dot{background:#5EEAD4;border-color:#5EEAD4;box-shadow:0 0 16px #5EEAD4}
 .trail-step .yr{font:500 12px 'JetBrains Mono',monospace;color:#8F8AA3}.trail-step .what{font-size:14px;line-height:1.35;color:#DDD9E8}
+@media (max-width:760px){.lich{padding:24px 18px}.lich-id{flex-wrap:wrap;gap:18px}.lich-title{font-size:clamp(34px,11vw,44px)}.flip-n{font-size:clamp(40px,15vw,56px)!important}.flip-n,.proof-n{max-width:100%;overflow:hidden;text-overflow:clip}#builds h2,#story h2,section p,section h2{overflow-wrap:break-word}}
+@media (max-width:760px){.loop{margin:28px 0 0!important}.loop-line,.loop-dot{display:none}.loop-steps{grid-template-columns:1fr!important;gap:0!important;border-left:1px dashed rgba(196,181,253,.45);margin-left:15px}.loop-steps>div{display:grid!important;grid-template-columns:30px 1fr;column-gap:14px;row-gap:2px!important;align-items:start!important;margin-left:-15px;padding-bottom:18px}.loop-steps>div>span:first-child{grid-row:span 2}.loop-steps>div:last-child{padding-bottom:0}}
 @media (max-width:760px){.trail{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.trail::before{display:none}}
 .rv{opacity:0;translate:0 36px;filter:blur(6px);transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1),filter .9s ease,transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s}
 .rv.in{opacity:1;translate:0 0;filter:none}

@@ -1911,3 +1911,11 @@ p:last-child {
     padding: 1.75rem 1.75rem 1.5rem;
   }
 }
+
+/* Narrow screens and large system text: nothing should push past the viewport */
+@media (max-width: 420px) {
+  .site-header .inner { flex-wrap: wrap; row-gap: 0.5rem; }
+  .nav { flex-wrap: wrap; gap: 0.9rem; }
+  .subscribe-form input[type='email'], form .row input[type='email'] { flex: 1 1 100%; min-width: 0; width: 100%; box-sizing: border-box; }
+  form .row { min-width: 0; }
+}

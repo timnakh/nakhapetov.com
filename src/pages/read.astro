@@ -155,7 +155,8 @@ const books = [
   .rr-lede { margin: 24px 0 0; max-width: 560px; font-size: 19px; line-height: 1.6; color: var(--muted); }
   .rr-books { margin-top: 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; }
   .rr-item { display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
-  .rr-persp { perspective: 1000px; flex: 0 0 auto; padding: 0 24px; }
+  .rr-persp { perspective: 1000px; flex: 0 0 auto; padding: 0 24px; max-width: 100%; box-sizing: border-box; }
+  @media (max-width: 360px) { .rr-persp { padding: 0 8px; } }
   .rr-cover { position: relative; width: 210px; height: 306px; padding: 0; border: 0; background: transparent; cursor: pointer; transform-style: preserve-3d; transform: rotateY(-30deg); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
   .rr-cover:hover { transform: rotateY(-4deg) translateY(-12px); }
   .rr-cover .front { position: absolute; inset: 0; border-radius: 3px 12px 12px 3px; background: var(--bg); border: 1px solid var(--edge); box-shadow: 24px 36px 70px rgba(0,0,0,.55); padding: 24px 18px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
