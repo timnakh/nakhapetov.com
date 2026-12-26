@@ -118,13 +118,31 @@ function setFacet(id: string) {
     if (on && facetLine) facetLine.textContent = b.dataset.line ?? '';
   });
   cards.forEach((c) => c.classList.toggle('on', c.dataset.card === id));
-  classed.forEach((s) => s.classList.toggle('dim', id !== 'all' && s.dataset.class !== id));
   capture('hub_class_pick', { class: id });
 }
 
-facetButtons.forEach((b) => b.addEventListener('click', () => setFacet(b.dataset.facet ?? 'all')));
+const sectionFor: Record<string, string> = { deal: 'deals', build: 'builds', story: 'stories', craft: 'crafts' };
+function jumpTo(id: string) {
+  const el = document.getElementById(sectionFor[id] ?? '');
+  if (!el) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // short pause so the highlight on the orbit is visible before the page moves
+  setTimeout(() => el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), reduce ? 0 : 350);
+}
+
+facetButtons.forEach((b) =>
+  b.addEventListener('click', () => {
+    const id = b.dataset.facet ?? 'all';
+    setFacet(id);
+    if (id !== 'all') jumpTo(id);
+  }),
+);
 cards.forEach((c) =>
-  c.addEventListener('click', () => setFacet(current === c.dataset.card ? 'all' : c.dataset.card ?? 'all')),
+  c.addEventListener('click', () => {
+    const next = current === c.dataset.card ? 'all' : c.dataset.card ?? 'all';
+    setFacet(next);
+    if (next !== 'all') jumpTo(next);
+  }),
 );
 
 /* ---------- stats: count-up when visible, flip on tap ---------- */
@@ -332,4 +350,55 @@ if (!reduced && window.matchMedia('(hover: hover)').matches) {
       });
       el.addEventListener('mouseleave', () => (el.style.translate = ''));
     });
+}
+
+
+/* ---------- crafter showcase ---------- */
+const cs = document.querySelector<HTMLElement>('[data-cs]');
+if (cs) {
+  const stage = cs.querySelector<HTMLAnchorElement>('.cs-stage')!;
+  const img = cs.querySelector<HTMLImageElement>('[data-cs-img]')!;
+  const no = cs.querySelector<HTMLElement>('[data-cs-no]')!;
+  const title = cs.querySelector<HTMLElement>('[data-cs-title]')!;
+  const ths = Array.from(cs.querySelectorAll<HTMLButtonElement>('[data-cs-i]'));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, t0 = performance.now(), paused = false, raf = 0, visible = false;
+  const DUR = 4200;
+  const show = (k: number, user = false) => {
+    i = (k + ths.length) % ths.length;
+    const b = ths[i];
+    ths.forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-selected', String(j === i)); x.style.setProperty('--p', '0%'); });
+    img.style.opacity = '0';
+    const src = `/img/crochet/${b.dataset.id}.webp`;
+    const pre = new Image(); pre.src = src;
+    pre.onload = () => { img.src = src; img.alt = b.dataset.title ?? ''; img.style.opacity = '1'; };
+    no.textContent = `${String(i + 1).padStart(2, '0')} / ${String(ths.length).padStart(2, '0')}`;
+    title.textContent = b.dataset.title ?? '';
+    t0 = performance.now();
+    if (user) paused = true;
+    if (user && matchMedia('(max-width: 760px)').matches) b.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+  };
+  ths.forEach((b, k) => b.addEventListener('click', () => show(k, true)));
+  const tick = (now: number) => {
+    if (!paused && visible && !reduce) {
+      const p = Math.min(1, (now - t0) / DUR);
+      ths[i].style.setProperty('--p', `${p * 100}%`);
+      if (p >= 1) show(i + 1);
+    } else t0 = now - (parseFloat(ths[i].style.getPropertyValue('--p')) || 0) / 100 * DUR;
+    raf = requestAnimationFrame(tick);
+  };
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.3 }).observe(cs);
+  raf = requestAnimationFrame(tick);
+  if (matchMedia('(pointer: fine)').matches && !reduce) {
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      stage.style.transform = `perspective(1000px) rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 8}deg)`;
+      stage.style.setProperty('--gx', `${x * 100}%`); stage.style.setProperty('--gy', `${y * 100}%`);
+      paused = true;
+    });
+    stage.addEventListener('pointerleave', () => { stage.style.transform = ''; paused = false; });
+  }
+  let sx = 0;
+  stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { e.preventDefault(); show(i + (dx < 0 ? 1 : -1), true); } });
 }

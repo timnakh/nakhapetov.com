@@ -8,15 +8,28 @@ const ljUrl = projects.find((p) => p.id === 'lj-rpg')?.cta.href ?? 'https://lj-r
 
 const shards = [
   { id: 'deal', num: 'I', title: 'Dealmaker', sub: 'Partners, sponsors and investor events', tint: '#C4B5FD', a: 0, na: 0 },
-  { id: 'build', num: 'II', title: 'Builder', sub: 'Solo apps with an AI pair, live on web and Android', tint: '#5EEAD4', a: 120, na: -120 },
-  { id: 'story', num: 'III', title: 'Storyteller', sub: 'Two books and a dark synthwave channel', tint: '#F0ABFC', a: 240, na: -240 },
+  { id: 'build', num: 'II', title: 'Builder', sub: 'Solo apps with an AI pair, live on web and Android', tint: '#5EEAD4', a: 90, na: -90 },
+  { id: 'story', num: 'III', title: 'Storyteller', sub: 'Two books and a dark synthwave channel', tint: '#F0ABFC', a: 180, na: -180 },
+  { id: 'craft', num: 'IV', title: 'Crafter', sub: 'Crochet, film photography and drawing, by hand', tint: '#FCD34D', a: 270, na: -270 },
 ];
 
 const facets = [
-  { id: 'all', rune: '∗', label: 'All classes', line: '> multiclass build: deals by day, products after hours, stories always.' },
-  { id: 'deal', rune: 'I', label: 'Dealmaker', line: '> partnerships, sponsors, investor events. everything else dims.' },
+  { id: 'all', rune: '∗', label: 'All classes', line: '> multiclass build: deals by day, products after hours, stories and crafts always.' },
+  { id: 'deal', rune: 'I', label: 'Dealmaker', line: '> partnerships, sponsors, investor events.' },
   { id: 'build', rune: 'II', label: 'Builder', line: '> solo apps built with AI, live on web and Google Play.' },
-  { id: 'story', rune: 'III', label: 'Storyteller', line: '> two books, a synthwave channel and a film camera.' },
+  { id: 'story', rune: 'III', label: 'Storyteller', line: '> two books and a synthwave channel.' },
+  { id: 'craft', rune: 'IV', label: 'Crafter', line: '> crochet, film photography, drawing. slow things made by hand.' },
+];
+
+const craftPicks = [
+  { id: '25', title: 'The eye' },
+  { id: 'model_51', title: 'Hooded cape' },
+  { id: '04', title: 'Bunny in a cape' },
+  { id: '10', title: 'Wizard hat' },
+  { id: 'model_13', title: 'Eared hood' },
+  { id: '36', title: 'Pompom beanie' },
+  { id: '49', title: 'Striped socks' },
+  { id: '07', title: 'Yarn basket' },
 ];
 
 const stats = [
@@ -107,6 +120,7 @@ const personJsonLd = {
 <a href="#builds" style="padding: 10px 14px">Builds</a>
 <a href="#stories" style="padding: 10px 14px">Stories</a>
 <a href="#sound" style="padding: 10px 14px">Sound</a>
+<a href="#crafts" style="padding: 10px 14px">Crafts</a>
 <a href="#contact" style="padding: 10px 18px; border-radius: 999px; background: #EDEAF5; color: #07070B; font-weight: 600">Say hi</a>
 </nav>
 </div>
@@ -199,7 +213,7 @@ const personJsonLd = {
 <!-- DEALS -->
 <section id="deals" style="position: relative; z-index: 1; transition: opacity .6s, filter .6s" data-class="deal">
 <div style="max-width: 1240px; margin: 0 auto; padding: 110px 24px 60px; display: flex; flex-wrap: wrap; gap: 40px">
-<div aria-hidden="true" style="flex: 0 0 auto; writing-mode: vertical-rl; transform: rotate(180deg); font-family: Syne, sans-serif; font-weight: 800; font-size: 120px; line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(196,181,253,.45)">DEALS</div>
+<div aria-hidden="true" class="vert-word" style="flex: 0 0 auto; writing-mode: vertical-rl; transform: rotate(180deg); font-family: Syne, sans-serif; font-weight: 800; font-size: 120px; line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(196,181,253,.45)">DEALS</div>
 <div style="flex: 1 1 600px; min-width: 0">
 <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap">
 <h2 style="flex: 1 1 520px; margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.02">By day I turn <span style="font-style: italic; color: #C4B5FD">cold leads</span> into partners who actually show up.</h2>
@@ -348,14 +362,14 @@ const personJsonLd = {
 </div>
 </div>
 </div>
-<div aria-hidden="true" style="flex: 0 0 auto; writing-mode: vertical-rl; font-family: Syne, sans-serif; font-weight: 800; font-size: 120px; line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(94,234,212,.45)">BUILDS</div>
+<div aria-hidden="true" class="vert-word" style="flex: 0 0 auto; writing-mode: vertical-rl; font-family: Syne, sans-serif; font-weight: 800; font-size: 120px; line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(94,234,212,.45)">BUILDS</div>
 </div>
 </section>
 
 <!-- STORIES -->
 <section id="stories" style="position: relative; z-index: 1; transition: opacity .6s, filter .6s" data-class="story">
 <div style="max-width: 1240px; margin: 0 auto; padding: 90px 24px 40px; display: flex; flex-wrap: wrap; gap: 40px">
-<div aria-hidden="true" style="flex: 0 0 auto; writing-mode: vertical-rl; transform: rotate(180deg); font-family: Syne, sans-serif; font-weight: 800; font-size: 120px; line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(240,171,252,.45)">STORIES</div>
+<div aria-hidden="true" class="vert-word" style="flex: 0 0 auto; writing-mode: vertical-rl; transform: rotate(180deg); font-family: Syne, sans-serif; font-weight: 800; font-size: 120px; line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(240,171,252,.45)">STORIES</div>
 <div style="flex: 1 1 600px; min-width: 0">
 <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap">
 <h2 style="flex: 1 1 520px; margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.02">I write science fiction for people who like their heroes <span style="font-style: italic; color: #F0ABFC">very tired</span>.</h2>
@@ -461,25 +475,37 @@ const personJsonLd = {
 </div>
 </section>
 
-<!-- FILM STRIP -->
-<section style="position: relative; z-index: 1; transition: opacity .6s, filter .6s" data-class="story; padding: 60px 0 40px">
-<div style="background: #120E08; border-top: 1px solid #2A2216; border-bottom: 1px solid #2A2216; overflow: hidden; transform: rotate(-1deg)">
-<div aria-hidden="true" style="height: 18px; background: repeating-linear-gradient(90deg, transparent 0px, transparent 14px, #07070B 14px, #07070B 26px); margin: 6px 0"></div>
-<div class="strip" style="display: flex; width: max-content; gap: 10px; padding: 0 5px">
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Film photography</span></div>
-<a href="/crochet" class="strip-crochet" style="width: 300px; height: 190px; border-radius: 6px; border: 1px solid rgba(252,211,77,.35); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box; background: linear-gradient(180deg, rgba(7,7,11,.15), rgba(7,7,11,.75)), url(/img/crochet/25-s.webp) center 60%/cover"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #FCD34D">24A ▸ see the pieces</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Crochet ↗</span></a>
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Drawing</span></div>
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Fiction at 2 a.m.</span></div>
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">26 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Midnight synths</span></div>
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">24 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Film photography</span></div>
-<a href="/crochet" class="strip-crochet" style="width: 300px; height: 190px; border-radius: 6px; border: 1px solid rgba(252,211,77,.35); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box; background: linear-gradient(180deg, rgba(7,7,11,.15), rgba(7,7,11,.75)), url(/img/crochet/25-s.webp) center 60%/cover"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #FCD34D">24A ▸ see the pieces</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Crochet ↗</span></a>
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Drawing</span></div>
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">25A ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Fiction at 2 a.m.</span></div>
-<div style="width: 300px; height: 190px; border-radius: 6px; background: rgba(252,211,77,.07); border: 1px solid rgba(252,211,77,.2); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #F59E0B">26 ▸</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px">Midnight synths</span></div>
+<!-- CRAFTS -->
+<section id="crafts" style="position: relative; z-index: 1; transition: opacity .6s, filter .6s" data-class="craft">
+<div style="max-width: 1240px; margin: 0 auto; padding: 90px 24px 30px; display: flex; flex-wrap: wrap; gap: 40px">
+<div aria-hidden="true" class="vert-word" style="flex: 0 0 auto; writing-mode: vertical-rl; transform: rotate(180deg); font-family: Syne, sans-serif; font-weight: 800; font-size: 120px; line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(252,211,77,.45)">CRAFTS</div>
+<div style="flex: 1 1 600px; min-width: 0">
+<p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .08em; color: #F59E0B">IV ▸ CRAFTER</p>
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.02">Some things I make <span style="font-style: italic; color: #FCD34D">without a keyboard</span>.</h2>
+<p style="max-width: 620px; margin: 22px 0 0; font-size: 17px; line-height: 1.65; color: #A9A5B8">A crochet hook, a film camera and a sketchbook. Slow, analog, impossible to vibe-code. A year of crochet is already up. Drawings are next.</p>
+<div class="cs" data-cs>
+<a href="/crochet" class="cs-stage" aria-label="Open all crochet pieces">
+<img class="cs-img" data-cs-img src="/img/crochet/25.webp" alt="Crocheted eye keychain" width="900" height="1200" decoding="async" loading="lazy">
+<span class="glare" aria-hidden="true"></span>
+<span class="cs-cap"><span class="craft-k" data-cs-no>01 / 08</span><span class="craft-t" data-cs-title>The eye</span></span>
+</a>
+<div class="cs-side">
+<div class="cs-thumbs" role="tablist" aria-label="Favourite pieces">
+{craftPicks.map((c, i) => (
+<button type="button" role="tab" class={i === 0 ? 'cs-th on' : 'cs-th'} aria-selected={i === 0 ? 'true' : 'false'} data-cs-i={i} data-id={c.id} data-title={c.title} aria-label={c.title}><img src={`/img/crochet/${c.id}-s.webp`} alt="" width="480" height="640" loading="lazy" decoding="async"></button>
+))}
 </div>
-<div aria-hidden="true" style="height: 18px; background: repeating-linear-gradient(90deg, transparent 0px, transparent 14px, #07070B 14px, #07070B 26px); margin: 6px 0"></div>
+<div class="cs-meta">
+<a href="/crochet" class="cs-all">See all 45 pieces <span aria-hidden="true">↗</span></a>
+<p class="cs-next"><span>next up</span> drawing · film photography</p>
+</div>
+</div>
+</div>
+</div>
 </div>
 </section>
+
+
 
 <!-- CONTACT -->
 <section id="contact" style="position: relative; z-index: 1">
@@ -528,12 +554,12 @@ const personJsonLd = {
 .flip{perspective:1000px}.flip-in{transition:transform .8s cubic-bezier(.3,.8,.2,1);transform-style:preserve-3d}.flip:hover .flip-in{transform:rotateY(180deg)!important}
 .face:hover img{filter:none!important;transform:scale(1.08)}
 .bar{transform-origin:bottom;animation:eq 1.1s ease-in-out infinite}.reveal{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
-.strip{animation:ticker 50s linear infinite}.strip-crochet{transition:transform .3s,border-color .3s}.strip-crochet:hover{transform:translateY(-4px) rotate(1deg);border-color:#FCD34D!important}.strip:hover{animation-play-state:paused}
+.strip{animation:ticker 50s linear infinite}.cs{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}.cs-stage{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#120E08;border:1px solid rgba(252,211,77,.25);box-shadow:0 24px 60px rgba(0,0,0,.5);transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.cs-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}.cs-stage .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,200,120,.3),transparent 55%);mix-blend-mode:soft-light;opacity:0;transition:opacity .3s}.cs-stage:hover .glare{opacity:1}.cs-cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:22px;background:linear-gradient(transparent,rgba(7,7,11,.85))}.cs-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.cs-th{position:relative;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden;cursor:pointer;background:#120E08;aspect-ratio:3/4;opacity:.55;transition:opacity .3s,border-color .3s,transform .3s}.cs-th img{width:100%;height:100%;object-fit:cover;display:block}.cs-th:hover{opacity:.9;transform:translateY(-3px)}.cs-th.on{opacity:1;border-color:#FCD34D;box-shadow:0 0 0 1px #FCD34D}.cs-th.on::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:#FCD34D}.cs-meta{margin-top:22px;display:flex;flex-direction:column;gap:12px}.cs-all{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#FCD34D;color:#120d1a!important;font-weight:600}.cs-all:hover{background:#FDE68A}.cs-next{margin:0;font:400 12px 'JetBrains Mono',monospace;color:#6E6A7C}.cs-next span{color:#F59E0B;margin-right:8px}@media (max-width:760px){.cs{grid-template-columns:minmax(0,1fr)}.cs-side{min-width:0;min-width:0}.cs-thumbs{grid-template-columns:repeat(8,64px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.cs-th{scroll-snap-align:start}}.craft-grid{margin-top:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:14px}.craft-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;border-radius:14px;overflow:hidden;background:#120E08;border:1px solid rgba(252,211,77,.18);min-height:180px;transition:transform .35s,border-color .35s}.craft-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.craft-tile:hover{transform:translateY(-4px);border-color:rgba(252,211,77,.6)}.craft-tile:hover img{transform:scale(1.05)}.craft-main{grid-column:span 2;grid-row:span 2}.craft-cap{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px;background:linear-gradient(transparent,rgba(7,7,11,.85))}.craft-k{font:500 11px 'JetBrains Mono',monospace;color:#FCD34D;letter-spacing:.06em}.craft-t{font:italic 34px/1 'Instrument Serif',serif;color:#EDEAF5}.craft-soon{padding:18px;gap:6px;background:repeating-linear-gradient(135deg,rgba(252,211,77,.05) 0 10px,transparent 10px 20px),#0E0C10}.craft-soon .craft-t{font-size:26px;color:#A9A5B8}@media (max-width:760px){.craft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.craft-main{grid-column:span 2;grid-row:auto;min-height:240px}}.strip-crochet{transition:transform .3s,border-color .3s}.strip-crochet:hover{transform:translateY(-4px) rotate(1deg);border-color:#FCD34D!important}.strip:hover{animation-play-state:paused}
 .flip.flipped .flip-in{transform:rotateY(180deg)}
 .facet{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:transparent;color:#EDEAF5;font:500 15px Inter,sans-serif;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:8px}
 .facet.on{background:#C4B5FD;color:#07070B}.facet .rune{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6}
 [data-card].on{--bd:var(--tint);--gl:0 0 50px color-mix(in srgb,var(--tint) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
-[data-class].dim{opacity:.2;filter:grayscale(1) blur(2px)}
+#deals,#builds,#stories,#crafts{scroll-margin-top:96px}
 .social{padding:16px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);display:flex;justify-content:space-between;font-size:15px}.social .arr{color:#8F8AA3}
 @media (max-width:1279px){#nameblock p{position:static!important;width:auto!important;max-width:640px;margin-top:28px!important}}
 @media (max-width:760px){header nav a:not(:last-child){display:none}.flip{height:190px!important}#nameblock p{position:static!important;width:auto!important;margin-top:20px!important}.orbit{transform:scale(.62);margin-top:-120px!important;margin-bottom:-110px}}
@@ -574,6 +600,7 @@ const personJsonLd = {
 .trail-step.now .dot{background:#5EEAD4;border-color:#5EEAD4;box-shadow:0 0 16px #5EEAD4}
 .trail-step .yr{font:500 12px 'JetBrains Mono',monospace;color:#8F8AA3}.trail-step .what{font-size:14px;line-height:1.35;color:#DDD9E8}
 @media (max-width:760px){.lich{padding:24px 18px}.lich-id{flex-wrap:wrap;gap:18px}.lich-title{font-size:clamp(34px,11vw,44px)}.flip-n{font-size:clamp(40px,15vw,56px)!important}.flip-n,.proof-n{max-width:100%;overflow:hidden;text-overflow:clip}#builds h2,#story h2,section p,section h2{overflow-wrap:break-word}}
+@media (max-width:760px){.vert-word{writing-mode:horizontal-tb!important;transform:none!important;font-size:clamp(36px,12vw,60px)!important;line-height:1!important;flex-basis:100%!important;margin-bottom:-24px;white-space:nowrap;overflow:hidden}}
 @media (max-width:760px){.loop{margin:28px 0 0!important}.loop-line,.loop-dot{display:none}.loop-steps{grid-template-columns:1fr!important;gap:0!important;border-left:1px dashed rgba(196,181,253,.45);margin-left:15px}.loop-steps>div{display:grid!important;grid-template-columns:30px 1fr;column-gap:14px;row-gap:2px!important;align-items:start!important;margin-left:-15px;padding-bottom:18px}.loop-steps>div>span:first-child{grid-row:span 2}.loop-steps>div:last-child{padding-bottom:0}}
 @media (max-width:760px){.trail{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.trail::before{display:none}}
 .rv{opacity:0;translate:0 36px;filter:blur(6px);transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1),filter .9s ease,transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s}
